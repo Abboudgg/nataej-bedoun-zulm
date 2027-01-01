@@ -339,6 +339,47 @@
  .schedule-box .when{font-size:clamp(20px,5.5vw,27px);font-weight:900}
  .schedule-box .count{color:var(--yellow);font-weight:900}
  .viewer-note{margin-top:14px;text-align:center;color:var(--muted);line-height:1.9}
+
+  /* ===== تحسينات: جدول وهدافون ونجم وبحث ومواجهات ===== */
+  .schedule-item{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;border-radius:18px;background:rgba(0,0,0,.26);border:1px solid var(--line)}
+  .schedule-item.due{border-color:rgba(255,59,71,.60);background:rgba(255,59,71,.08)}
+  .schedule-item .info{flex:1;min-width:0}
+  .schedule-item .teams-line{font-weight:900;font-size:18px;overflow-wrap:anywhere}
+  .schedule-item .when-line{color:var(--muted);font-size:14.5px;margin-top:3px;line-height:1.7}
+  .schedule-item .count{color:var(--yellow);font-weight:900}
+  .schedule-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+  .schedule-actions .btn.ghost{min-height:44px;padding:8px 14px}
+  .star-badge{display:inline-flex;padding:5px 12px;border-radius:999px;font-weight:900;font-size:14px;background:rgba(255,210,31,.16);border:1px solid rgba(255,210,31,.60);color:#ffeeb0}
+  .star-row{display:flex;gap:10px;margin-top:12px}
+  .star-row input{flex:1;min-width:0}
+  .star-row .btn.ghost{flex:0 0 auto;min-height:54px}
+  .result-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:620px){.toolbar{grid-template-columns:2fr 1fr 1fr}}
+  .toolbar label{margin:0 0 6px}
+  .results-count{color:var(--muted-2);font-size:14px;font-weight:800;margin:0 2px 12px}
+  details.fold{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(6,36,24,.72);box-shadow:var(--shadow);overflow:hidden}
+  details.fold summary{cursor:pointer;padding:18px 22px;font-family:var(--font-display);font-size:23px;font-weight:900;list-style:none}
+  details.fold summary::-webkit-details-marker{display:none}
+  details.fold summary::after{content:"▾";float:left;color:var(--yellow)}
+  details.fold[open ] summary::after{content:"▴"}
+  details.fold .fold-body{padding:0 22px 22px}
+  .h2h-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+  .h2h-grid .vs{padding-bottom:12px}
+  .h2h-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;text-align:center}
+  .h2h-summary .box{padding:14px 8px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+  .h2h-summary .num{font-size:32px;font-weight:900;line-height:1.1}
+  .h2h-summary .lbl{color:var(--muted);font-size:14px;font-weight:800;margin-top:3px;overflow-wrap:anywhere}
+  .h2h-list{margin-top:14px;color:var(--muted);line-height:2;text-align:center}
+  .scorer-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .scorer-item:last-child{border-bottom:0}
+  .scorer-name{font-weight:900;font-size:18px;overflow-wrap:anywhere}
+  .scorer-team{color:var(--muted-2);font-size:14px;margin-top:2px}
+  .scorer-goals{font-size:24px;font-weight:900;color:var(--yellow);white-space:nowrap}
+  .scorer-goals small{display:block;font-size:12.5px;color:var(--muted-2);text-align:center}
+ .record-status{text-align:center;color:#ffb3b8;font-weight:900;margin-top:10px;line-height:1.8}
+ .record-status:empty{display:none}
+ #recordingVideo{width:100%;max-height:420px;border-radius:18px;background:#000;margin-top:12px}
  footer{
  margin-top:34px;padding:20px 12px 6px;text-align:center;color:var(--muted);
  border-top:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:700;line-height:1.9;
@@ -379,6 +420,7 @@
  .bc-goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
  .bc-goals .goal-btn{min-height:92px}
  .bc-rights{text-align:center;color:rgba(255,255,255,.55);font-size:13.5px;margin-top:12px;font-weight:700}
+
 
  /* ===== إشعار بدء المباراة ===== */
  #matchAlert{
@@ -458,8 +500,8 @@
  <span class="chip">رمز دخول للدوري</span>
  <span class="chip">مباراة مباشرة وساعة</span>
  <span class="chip">وضع بث للشاشة</span>
- <span class="chip">تشكيلة الفريقين</span>
- <span class="chip">ترتيب بالنقاط</span>
+ <span class="chip">جدول مباريات</span>
+ <span class="chip">هدافين ونجم مباراة</span>
  </div>
  </header>
  <div class="sync-status" id="syncStatus" role="status">جارٍ الاتصال بالمزامنة…</div>
@@ -489,10 +531,8 @@
  </div>
  </div>
 
- <div class="note">
- <b>تنبيه الأمان:</b> الرئيس بس يقدر من جواله يفتح الكاميرا ويحط الموعد ويبدأ البث ويسجّل الأهداف ويوزّع اللاعبين، والباقين يشوفون بس.
- ذا تحكم بالواجهة ورمز الدوري وجهاز الرئيس، ومو حماية مطلقة لأن قواعد Firebase عامة؛ فلا تعطي الرمز إلا أخوياك اللي تثق فيهم، ولا تنشره علنًا.
- </div>
+ <h2 class="section-title">دورياتي</h2>
+ <div id="myLeagues"></div>
 
  <div class="card" id="installCard" style="margin-top:16px">
  <h2>ثبّت الموقع كتطبيق</h2>
@@ -508,8 +548,11 @@
  </div>
  </div>
 
- <h2 class="section-title">دورياتي</h2>
- <div id="myLeagues"></div>
+ <div class="note">
+ <b>تنبيه الأمان:</b> الرئيس بس يقدر من جواله يفتح الكاميرا ويحط الموعد ويبدأ البث ويسجّل الأهداف ويوزّع اللاعبين، والباقين يشوفون بس.
+ ذا تحكم بالواجهة ورمز الدوري وجهاز الرئيس، ومو حماية مطلقة لأن قواعد Firebase عامة؛ فلا تعطي الرمز إلا أخوياك اللي تثق فيهم، ولا تنشره علنًا.
+ </div>
+
  </section>
 
  <!-- داخل الدوري -->
@@ -522,10 +565,12 @@
  <div style="margin-top:7px"><span class="role-badge" id="roleBadge"></span></div>
  </div>
  <button class="btn ghost" id="soundBtn" type="button">صوت الهدف: شغال</button>
+ <button class="btn ghost" id="commentaryBtn" type="button">التعليق: شغال</button>
  <button class="btn ghost" id="testSoundBtn" type="button">جرّب الصوت</button>
  <button class="code-chip" id="copyCodeBtn" type="button" title="نسخ الرمز">
  <span>الرمز</span><span class="code" id="leagueCode"></span><span aria-hidden="true"></span>
  </button>
+ <button class="btn ghost" id="shareLeagueBtn" type="button">شارك الرمز</button>
  </div>
 
  <nav class="tabs" aria-label="أقسام الدوري">
@@ -563,15 +608,50 @@
  <input type="text" id="manualB" placeholder="اسم الفريق" maxlength="30" autocomplete="off">
  </div>
  </div>
+ <label for="manualStar">نجم المباراة (اختياري)</label>
+ <input type="text" id="manualStar" placeholder="اسم نجم المباراة" maxlength="30" autocomplete="off">
  <button class="btn" id="manualAddBtn" type="button">حفظ النتيجة</button>
  </div>
+ <div class="card" id="recordingCard" style="margin-bottom:16px" hidden>
+ <h2>فيديو المباراة</h2>
+ <p class="sub" id="recordingInfo"></p>
+ <video id="recordingVideo" controls playsinline></video>
+ <button class="btn" id="shareRecordingBtn" type="button">حفظ / مشاركة الفيديو</button>
+ <button class="btn ghost danger" id="deleteRecordingBtn" type="button" style="width:100%;margin-top:10px">حذف التسجيل</button>
+ <p class="sub" style="margin-top:10px">التسجيل محفوظ بذاكرة الصفحة بس، احفظه قبل ما تقفل الموقع. سفاري آيفون يسجّل MP4 غالبًا، وغيره من المتصفحات قد يطلع WebM، وذا حد المتصفح.</p>
+ </div>
+ <div class="toolbar" aria-label="بحث وفرز النتائج">
+ <div><label for="resultSearch">ابحث بالنتائج</label>
+ <input type="text" id="resultSearch" placeholder="فريق أو هداف أو نجم المباراة" autocomplete="off"></div>
+ <div><label for="resultTeamFilter">الفريق</label>
+ <select id="resultTeamFilter"><option value="">كل الفرق</option></select></div>
+ <div><label for="resultSort">الفرز</label>
+ <select id="resultSort">
+ <option value="new">الأحدث أولًا</option>
+ <option value="old">الأقدم أولًا</option>
+ <option value="goals">أكثر أهداف</option>
+ <option value="margin">أكبر فارق</option>
+ </select></div>
+ </div>
+ <p class="results-count" id="resultsCount"></p>
  <div id="resultsList"></div>
+ <details class="fold" id="h2hCard">
+ <summary>سجل مواجهات فريقين</summary>
+ <div class="fold-body">
+ <div class="h2h-grid">
+ <div><label for="h2hTeamA">الفريق الأول</label><select id="h2hTeamA"></select></div>
+ <div class="vs">-</div>
+ <div><label for="h2hTeamB">الفريق الثاني</label><select id="h2hTeamB"></select></div>
+ </div>
+ <div id="h2hArea"></div>
+ </div>
+ </details>
  </div>
 
  <!-- الترتيب -->
  <div id="panel-standings" hidden>
  <div id="standingsArea"></div>
- <div class="note">النقاط: الفوز <b>3</b> والتعادل <b>1</b>. الترتيب من المباريات المنتهية بس، وإذا تساووا بالنقاط يفرّق فارق الأهداف ثم الأهداف المسجلة.</div>
+ <div class="note">النقاط: الفوز <b>3</b> والتعادل <b>1</b>. الترتيب والهدافون من المباريات المنتهية بس، وإذا تساووا بالنقاط يفرّق فارق الأهداف ثم الأهداف المسجلة. الهداف ينحسب إذا كتب الرئيس اسمه قبل ضغطة الهدف.</div>
  </div>
  </section>
 
@@ -609,7 +689,10 @@
  <button class="primary" id="bcCamBtn" type="button">فتح الكاميرا</button>
  <button id="bcCamSwitchBtn" type="button" hidden>تبديل الكاميرا</button>
  <button id="bcCamStopBtn" type="button" hidden>إغلاق الكاميرا</button>
+ <button id="bcMicBtn" type="button" hidden>المايك: اسمعني</button>
+ <button id="bcRecordBtn" type="button" hidden>ابدأ تسجيل المباراة</button>
  </div>
+ <div class="record-status" id="bcRecordStatus"></div>
  <div class="bc-rights">حقوق هذا الموقع تعود إلى أبو عبود</div>
 </div>
 
@@ -632,6 +715,7 @@
  var state = load();
  if(!state.deviceId){ state.deviceId = uid() + uid(); }
  if(state.soundOn == null) state.soundOn = true;
+ if(state.commentaryOn == null) state.commentaryOn = true;
  if(!state.seenLiveAlerts) state.seenLiveAlerts = {};
  if(!state.seenScheduleAlerts) state.seenScheduleAlerts = {};
  saveLocal();
@@ -652,6 +736,17 @@
  var serverOffset = 0;
  var syncOnline = navigator.onLine !== false;
  var camFacing = "environment"; /* الخلفية أولًا عشان تصوير الملعب */
+ var resultsQuery = "", resultsSort = "new", resultsTeam = "";
+ var h2hTeamA = "", h2hTeamB = "", lastTeamOptionsKey = "";
+ var commentaryMinuteByMatch = {};
+ var commentaryClipAudio = null;
+ var micRecognition = null, micWanted = false, micLastGoalAt = 0, micIgnoreUntil = 0, micRestartTimer = null;
+ var mediaRecorder = null, recordChunks = [], recordMime = "", recordStartedAt = 0;
+ var recordedBlob = null, recordedUrl = "", recordedName = "", recordOptOutMatchId = null;
+ /* صوت معلّق مسجّل (اختياري): حط رابط ملف صوت لكل حدث وبيشتغل بدل صرخة صوت الجوال،
+    وبعده يكمل الموقع بالتفاصيل (الفريق والدقيقة والنتيجة). اتركها فاضية لصوت الجهاز.
+    مثال: goal: "audio/goal.mp3" */
+ var COMMENTARY_CLIPS = { start: "", goal: "", secondHalf: "", fullTime: "", minute: "" };
 
  var $ = function(id){ return document.getElementById(id); };
  var hero = $("hero"), homeView = $("homeView"), leagueView = $("leagueView");
@@ -727,7 +822,8 @@
  function teamNamesOf(league){
  var live = liveMatch(league);
  if(live) return { a: live.teamA, b: live.teamB };
- if(league && league.nextMatch) return { a: league.nextMatch.teamA, b: league.nextMatch.teamB };
+ var upcoming = league ? scheduledOf(league)[0] : null;
+ if(upcoming) return { a: upcoming.teamA, b: upcoming.teamB };
  return { a: "الفريق الأول", b: "الفريق الثاني" };
  }
  function guardPresident(){
@@ -780,9 +876,80 @@
  ]);
  }catch(e){}
  }
+
+ function updateCommentaryBtn(){
+ var b = $("commentaryBtn");
+ if(b) b.textContent = state.commentaryOn ? "التعليق: شغال" : "التعليق: مكتوم";
+ }
+ /* تعليق كامل: إذا فيه مقطع مسجّل للحدث يشتغل أولًا ثم تُقال التفاصيل، وإلا صوت الجهاز يقول النص كاملًا */
+ function announceCommentary(eventKey, dynamicText, fallbackText, force){
+ if((!state.commentaryOn && !force) || !("speechSynthesis" in window)) return;
+ if(micWanted) micIgnoreUntil = Date.now() + 6000; /* عشان المايك ما يسمع صوت المعلّق ويحسبه هدفًا ثانيًا */
+ var clip = COMMENTARY_CLIPS[eventKey] || "";
+ function speak(text){
+ if(!text) return;
+ try{
+ speakParts([{ text: text, rate: 0.98, pitch: 1.08 }]);
+ }catch(e){}
+ }
+ try{ window.speechSynthesis.cancel(); }catch(e){}
+ if(commentaryClipAudio){ try{ commentaryClipAudio.pause(); }catch(e){} commentaryClipAudio = null; }
+ if(clip){
+ try{
+ commentaryClipAudio = new Audio(clip);
+ commentaryClipAudio.onended = function(){ speak(dynamicText); };
+ commentaryClipAudio.onerror = function(){ speak(fallbackText || dynamicText); };
+ var p = commentaryClipAudio.play();
+ if(p && p.catch) p.catch(function(){ speak(fallbackText || dynamicText); });
+ return;
+ }catch(e){}
+ }
+ speak(fallbackText || dynamicText);
+ }
+ function scoreSpeech(match){
+ return match.teamA + " " + match.scoreA + "، " + match.teamB + " " + match.scoreB;
+ }
+ function announceMatchStart(match){
+ var minute = Math.floor(elapsedSeconds(match) / 60) + 1;
+ commentaryMinuteByMatch[match.id] = minute;
+ announceCommentary("start",
+ "مباراة " + match.teamA + " ضد " + match.teamB + ". الدقيقة " + minute + " من " + periodText(match) + "، بالتوفيق للفريقين.",
+ "بدأ البث! أهلًا بكم في مباراة " + match.teamA + " ضد " + match.teamB + ". الدقيقة " + minute + " من " + periodText(match) + "، بالتوفيق للفريقين.");
+ }
+ function announceGoal(match, team, scorer){
+ var teamName = team === "a" ? match.teamA : match.teamB;
+ var minute = Math.floor(elapsedSeconds(match) / 60) + 1;
+ if(state.commentaryOn){
+ announceCommentary("goal",
+ "هدف لـ" + teamName + (scorer ? "، سجّله " + scorer : "") + " في الدقيقة " + minute + ". النتيجة الآن: " + scoreSpeech(match) + ".",
+ "هَدَف! هدف لـ" + teamName + (scorer ? "، سجّله " + scorer : "") + " في الدقيقة " + minute + ". النتيجة الآن: " + scoreSpeech(match) + ".");
+ } else {
+ speakGoal(teamName);
+ }
+ }
+ function announceFullTime(match){
+ var result = match.scoreA > match.scoreB ? "فاز " + match.teamA
+ : match.scoreB > match.scoreA ? "فاز " + match.teamB : "انتهت بالتعادل";
+ announceCommentary("fullTime",
+ "النتيجة النهائية: " + scoreSpeech(match) + ". " + result + "." + (match.star ? " ونجم المباراة: " + match.star + "." : ""),
+ "انتهت المباراة! النتيجة النهائية: " + scoreSpeech(match) + ". " + result + "." + (match.star ? " ونجم المباراة: " + match.star + "." : ""));
+ }
+ /* كل دقيقة: يقول الدقيقة والشوط والنتيجة، مرة وحدة لكل دقيقة */
+ function commentaryTick(match){
+ if(!match || !state.commentaryOn) return;
+ var minute = Math.floor(elapsedSeconds(match) / 60) + 1;
+ var last = commentaryMinuteByMatch[match.id];
+ if(last == null){ commentaryMinuteByMatch[match.id] = minute; return; }
+ if(match.running && minute > last){
+ commentaryMinuteByMatch[match.id] = minute;
+ announceCommentary("minute", "",
+ "الدقيقة " + minute + " من " + periodText(match) + ". النتيجة: " + scoreSpeech(match) + ".");
+ }
+ }
  function updateSoundBtn(){
  var b = $("soundBtn");
  if(b) b.textContent = state.soundOn ? "صوت الهدف: شغال" : "صوت الهدف: مكتوم";
+ updateCommentaryBtn();
  }
  function liveMatch(league){
  if(!league) return null;
@@ -790,6 +957,28 @@
  if(league.matches[i].status === "live") return league.matches[i];
  }
  return null;
+ }
+
+ function normalizeScheduleItem(x){
+ if(!x || typeof x !== "object" || !x.teamA || !x.teamB || !x.at) return null;
+ var at = Number(x.at) || 0;
+ if(!at) return null;
+ return { id: String(x.id || ("sched-" + at)), teamA: String(x.teamA).slice(0,30),
+ teamB: String(x.teamB).slice(0,30), at: at };
+ }
+ /* جدول المباريات القادمة: أكثر من موعد مرتبة، وnextMatch يبقى أقرب موعد للنسخ القديمة */
+ function scheduledOf(league){
+ if(!league) return [];
+ if(!Array.isArray(league.scheduledMatches)){
+ var migrated = normalizeScheduleItem(league.nextMatch);
+ league.scheduledMatches = migrated ? [migrated] : [];
+ }
+ league.scheduledMatches = league.scheduledMatches.map(normalizeScheduleItem).filter(Boolean)
+ .sort(function(a,b){ return a.at - b.at; }).slice(0,30);
+ league.nextMatch = league.scheduledMatches.length
+ ? { teamA: league.scheduledMatches[0].teamA, teamB: league.scheduledMatches[0].teamB, at: league.scheduledMatches[0].at }
+ : null;
+ return league.scheduledMatches;
  }
  function elapsedSeconds(match){
  var base = match.elapsed || 0;
@@ -865,6 +1054,7 @@
  scorers: toArray(m.scorers).filter(function(x){ return x && typeof x === "object"; }).map(function(x){
  return { team: x.team === "b" ? "b" : "a", name: String(x.name || ""), minute: parseInt(x.minute,10) || 1 };
  }),
+ star: String(m.star || "").slice(0,30),
  createdAt: Number(m.createdAt) || Date.now(),
  finishedAt: m.finishedAt ? Number(m.finishedAt) : null
  };
@@ -885,11 +1075,15 @@
  team: x.team === "a" || x.team === "b" ? x.team : "",
  joinedAt: Number(x.joinedAt) || Date.now() };
  }).slice(0,60);
- var nextMatch = null;
- if(data.nextMatch && typeof data.nextMatch === "object" && data.nextMatch.teamA && data.nextMatch.teamB && data.nextMatch.at){
- nextMatch = { teamA: String(data.nextMatch.teamA).slice(0,30), teamB: String(data.nextMatch.teamB).slice(0,30),
- at: Number(data.nextMatch.at) || 0 };
- }
+ var scheduledMatches = toArray(data.scheduledMatches).map(normalizeScheduleItem).filter(Boolean);
+ var legacyNext = normalizeScheduleItem(data.nextMatch);
+ if(legacyNext && !scheduledMatches.some(function(x){
+ return x.at === legacyNext.at && x.teamA === legacyNext.teamA && x.teamB === legacyNext.teamB;
+ })) scheduledMatches.push(legacyNext);
+ scheduledMatches.sort(function(a,b){ return a.at - b.at; });
+ scheduledMatches = scheduledMatches.slice(0,30);
+ var nextMatch = scheduledMatches.length
+ ? { teamA: scheduledMatches[0].teamA, teamB: scheduledMatches[0].teamB, at: scheduledMatches[0].at } : null;
  return {
  code: code,
  name: String(data.name || ("دوري " + code)).slice(0,40),
@@ -897,6 +1091,7 @@
  presidentId: data.presidentId ? String(data.presidentId) : "",
  presidentName: String(data.presidentName || "").slice(0,30),
  players: players,
+ scheduledMatches: scheduledMatches,
  nextMatch: nextMatch,
  joinedRemote: true,
  matches: matches
@@ -907,10 +1102,12 @@
  (league.matches || []).forEach(function(m){ matches[m.id] = m; });
  var players = {};
  (league.players || []).forEach(function(pl){ players[pl.id] = pl; });
+ var scheduled = {};
+ scheduledOf(league).forEach(function(x){ scheduled[x.id] = x; });
  return JSON.stringify({
  name: league.name, createdAt: league.createdAt || Date.now(), matches: matches,
  presidentId: league.presidentId || "", presidentName: league.presidentName || "",
- players: players, nextMatch: league.nextMatch || null
+ players: players, scheduledMatches: scheduled, nextMatch: league.nextMatch || null
  });
  }
  function fetchRemoteLeague(code){
@@ -969,9 +1166,10 @@
  schedulePush(code);
  return;
  }
- var prevLiveIds = {}, prevScores = {};
+ var prevLiveIds = {}, prevScores = {}, prevPeriods = {};
  if(local) local.matches.forEach(function(m){
- if(m.status === "live"){ prevLiveIds[m.id] = true; prevScores[m.id] = { a: m.scoreA, b: m.scoreB, teamA: m.teamA, teamB: m.teamB }; }
+ if(m.status === "live"){ prevLiveIds[m.id] = true; prevPeriods[m.id] = m.period;
+ prevScores[m.id] = { a: m.scoreA, b: m.scoreB, teamA: m.teamA, teamB: m.teamB }; }
  });
  syncSyncedJson[code] = remoteJson;
  if(local && serializeLeague(local) === remoteJson){
@@ -988,14 +1186,30 @@
  saveLocal();
  var liveNow = liveMatch(remote);
  if(liveNow && prevScores[liveNow.id]){
- if(liveNow.scoreA > prevScores[liveNow.id].a){ flashGoal("هدف! " + liveNow.teamA); speakGoal(liveNow.teamA); }
- else if(liveNow.scoreB > prevScores[liveNow.id].b){ flashGoal("هدف! " + liveNow.teamB); speakGoal(liveNow.teamB); }
+ var goalTeam = liveNow.scoreA > prevScores[liveNow.id].a ? "a"
+ : liveNow.scoreB > prevScores[liveNow.id].b ? "b" : null;
+ if(goalTeam){
+ var lastScorer = (liveNow.scorers || []).filter(function(x){ return x.team === goalTeam; }).pop();
+ flashGoal("هدف! " + (goalTeam === "a" ? liveNow.teamA : liveNow.teamB));
+ announceGoal(liveNow, goalTeam, lastScorer ? lastScorer.name : "");
+ } else if(prevPeriods[liveNow.id] && prevPeriods[liveNow.id] !== liveNow.period){
+ announceCommentary(liveNow.period === 2 ? "secondHalf" : "start", "",
+ liveNow.period === 2
+ ? "بدأ الشوط الثاني. النتيجة: " + scoreSpeech(liveNow) + "."
+ : "رجعنا للشوط الأول. النتيجة: " + scoreSpeech(liveNow) + ".");
  }
+ }
+ /* مباراة كانت مباشرة وانتهت عند الرئيس: المعلّق يقول النتيجة النهائية عند الكل */
+ Object.keys(prevLiveIds).forEach(function(id){
+ var ended = remote.matches.filter(function(m){ return m.id === id && m.status === "finished"; })[0];
+ if(ended && !localStartedIds[id]) announceFullTime(ended);
+ });
  if(liveNow && !localStartedIds[liveNow.id] && !state.seenLiveAlerts[liveNow.id]){
  /* يجيه الإشعار أول ما يدخل الموقع لو البث بدأ وهو برا */
  if(!isInitial || currentCode === code || !currentCode){
  state.seenLiveAlerts[liveNow.id] = true; saveLocal();
  notifyMatchStarted(remote, liveNow.teamA, liveNow.teamB, false);
+ if(!isPresident(remote)) announceMatchStart(liveNow);
  }
  }
  checkScheduleDue(remote);
@@ -1083,13 +1297,16 @@
  return "بعد " + Math.floor(hours / 24) + " يوم تقريبًا";
  }
  function checkScheduleDue(league){
- if(!league || !league.nextMatch || liveMatch(league)) return;
- var key = league.code + ":" + league.nextMatch.at;
- if(league.nextMatch.at <= now() && !state.seenScheduleAlerts[key]){
+ if(!league || liveMatch(league)) return;
+ scheduledOf(league).forEach(function(item){
+ var key = league.code + ":" + item.id + ":" + item.at;
+ if(item.at <= now() && !state.seenScheduleAlerts[key]){
  state.seenScheduleAlerts[key] = true; saveLocal();
- toast("جاء موعد مباراة " + league.nextMatch.teamA + " - " + league.nextMatch.teamB + "، ننتظر الرئيس يبدأ البث");
+ toast("جاء موعد مباراة " + item.teamA + " - " + item.teamB + "، ننتظر الرئيس يبدأ البث");
+ announceCommentary("start", "", "جاء موعد مباراة " + item.teamA + " ضد " + item.teamB + "، ننتظر الرئيس يبدأ البث.");
  if(navigator.vibrate) navigator.vibrate([80,60,80]);
  }
+ });
  }
 
  /* ===== البداية ===== */
@@ -1099,13 +1316,22 @@
  box.innerHTML = '<div class="empty">ما عندك دوريات للحين <br>أنشئ أول دوري فوق، أو ادخل برمز من خويك.</div>';
  return;
  }
- var sorted = state.leagues.slice().sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
+ var sorted = state.leagues.slice().sort(function(a,b){
+ var liveDiff = (liveMatch(b) ? 1 : 0) - (liveMatch(a) ? 1 : 0);
+ if(liveDiff) return liveDiff;
+ var na = scheduledOf(a)[0], nb = scheduledOf(b)[0];
+ if(na && nb && na.at !== nb.at) return na.at - nb.at;
+ if(na && !nb) return -1;
+ if(nb && !na) return 1;
+ return (b.createdAt||0) - (a.createdAt||0);
+ });
  box.innerHTML = sorted.map(function(league){
  var finished = league.matches.filter(function(m){ return m.status === "finished"; }).length;
  var live = liveMatch(league);
  var meta = 'الرمز <span class="code">' + esc(league.code) + '</span> · ' +
  finished + ' مباراة منتهية' + (live ? ' · <span style="color:#ff8f97;font-weight:900">فيه مباراة مباشرة </span>' : '') +
- (isPresident(league) ? ' · أنت الرئيس' : (league.presidentName ? ' · الرئيس ' + esc(league.presidentName) : ''));
+ (isPresident(league) ? ' · أنت الرئيس' : (league.presidentName ? ' · الرئيس ' + esc(league.presidentName) : '')) +
+ (function(){ var nx = scheduledOf(league)[0]; return nx && !live ? '<br>الجاية: ' + esc(nx.teamA) + ' - ' + esc(nx.teamB) + ' · ' + esc(scheduleCountdown(nx.at)) : ''; })();
  return '<div class="league-item">' +
  '<div class="league-badge" aria-hidden="true"></div>' +
  '<div class="info"><div class="name">' + esc(league.name) + '</div><div class="meta">' + meta + '</div></div>' +
@@ -1148,7 +1374,7 @@
  var league = { code: code, name: name, createdAt: Date.now(), matches: [],
  presidentId: state.deviceId, presidentName: presidentName,
  players: [{ id: state.deviceId, name: presidentName, team: "a", joinedAt: Date.now() }],
- nextMatch: null };
+ scheduledMatches: [], nextMatch: null };
  state.leagues.push(league);
  save();
  subscribeLeague(code);
@@ -1228,15 +1454,36 @@
  if(!val){ toast("حط تاريخ ووقت المباراة"); return; }
  var at = new Date(val).getTime();
  if(!at){ toast("الموعد مو واضح، جرّب مرة ثانية"); return; }
- league.nextMatch = { teamA: a, teamB: b, at: at };
- save(); renderLeague();
- toast("انحط موعد المباراة، بيطلع عند الكل");
+ var list = scheduledOf(league);
+ if(list.length >= 30){ toast("الجدول مليان، شل موعد قديم أول"); return; }
+ if(list.some(function(x){ return x.at === at && x.teamA === a && x.teamB === b; })){
+ toast("ذا الموعد موجود بالجدول أصلًا"); return;
  }
- function clearSchedule(){
+ list.push({ id: uid(), teamA: a, teamB: b, at: at });
+ scheduledOf(league);
+ save();
+ $("schedTeamA").value = ""; $("schedTeamB").value = ""; $("schedAt").value = "";
+ renderLeague();
+ toast("انضافت المباراة للجدول، بتطلع عند الكل");
+ }
+ function deleteSchedule(id){
  if(!guardPresident()) return;
  var league = currentLeague();
- league.nextMatch = null;
- save(); renderLeague(); toast("انشال موعد المباراة");
+ var item = scheduledOf(league).filter(function(x){ return x.id === id; })[0];
+ if(!item) return;
+ if(!confirm("تشيل موعد مباراة " + item.teamA + " - " + item.teamB + " من الجدول؟")) return;
+ league.scheduledMatches = scheduledOf(league).filter(function(x){ return x.id !== id; });
+ scheduledOf(league);
+ save(); renderLeague(); toast("انشال الموعد من الجدول");
+ }
+ function startScheduled(id){
+ if(!guardPresident()) return;
+ var league = currentLeague();
+ var item = scheduledOf(league).filter(function(x){ return x.id === id; })[0];
+ if(!item) return;
+ if(liveMatch(league)){ toast("فيه مباراة مباشرة الحين، أنهها أول"); return; }
+ if(!confirm("تبدأ بث مباراة " + item.teamA + " - " + item.teamB + " الحين؟")) return;
+ beginMatch(item.teamA, item.teamB, item.id);
  }
  function distributePlayer(playerId, team){
  if(!guardPresident()) { renderLeague(); return; }
@@ -1297,34 +1544,43 @@
  }
  function scheduleCardHtml(league){
  var president = isPresident(league);
- var next = league.nextMatch;
- var html = '<div class="card" style="margin-bottom:16px"><h2>موعد المباراة الجاية</h2>';
- if(next){
- html += '<div class="schedule-box"><div class="when">' + esc(next.teamA) + ' - ' + esc(next.teamB) + '</div>' +
- '<div>' + esc(formatSchedule(next.at)) + '</div>' +
- '<div class="count scheduleCountdown">' + esc(scheduleCountdown(next.at)) + '</div></div>';
+ var list = scheduledOf(league);
+ var html = '<div class="card" style="margin-bottom:16px"><h2>جدول المباريات القادمة</h2>';
+ if(list.length){
+ html += list.map(function(item){
+ var due = item.at <= now();
+ return '<div class="schedule-item' + (due ? ' due' : '') + '">' +
+ '<div class="info"><div class="teams-line">' + esc(item.teamA) + ' - ' + esc(item.teamB) + '</div>' +
+ '<div class="when-line">' + esc(formatSchedule(item.at)) + '<br>' +
+ '<span class="count" data-countdown-at="' + item.at + '">' + esc(scheduleCountdown(item.at)) + '</span></div></div>' +
+ (president && !liveMatch(league)
+ ? '<div class="schedule-actions">' +
+ '<button class="btn ghost" type="button" data-start-scheduled="' + esc(item.id) + '">ابدأ البث</button>' +
+ '<button class="btn ghost danger" type="button" data-delete-scheduled="' + esc(item.id) + '">حذف</button></div>'
+ : '') +
+ '</div>';
+ }).join("");
  } else {
- html += '<p class="sub">' + (president ? 'حط موعد المباراة الجاية وبيطلع عند الكل.' : 'الرئيس ما حط موعد مباراة للحين.') + '</p>';
+ html += '<p class="sub">' + (president ? 'ما فيه مباريات بالجدول للحين، أضف أول موعد تحت وبيطلع عند الكل.' : 'الرئيس ما حط مباريات بالجدول للحين.') + '</p>';
  }
  if(president && !liveMatch(league)){
- var dtVal = "";
- if(next){
- var d = new Date(next.at), pad = function(n){ return (n<10?"0":"")+n; };
- dtVal = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
- }
  html += '<div class="start-teams">' +
- '<div><label for="schedTeamA">الفريق الأول</label><input type="text" id="schedTeamA" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamA : "") + '"></div>' +
- '<div><label for="schedTeamB">الفريق الثاني</label><input type="text" id="schedTeamB" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamB : "") + '"></div></div>' +
+ '<div><label for="schedTeamA">الفريق الأول</label><input type="text" id="schedTeamA" maxlength="30" autocomplete="off" placeholder="اسم الفريق"></div>' +
+ '<div><label for="schedTeamB">الفريق الثاني</label><input type="text" id="schedTeamB" maxlength="30" autocomplete="off" placeholder="اسم الفريق"></div></div>' +
  '<label for="schedAt">تاريخ ووقت المباراة</label>' +
- '<input type="datetime-local" id="schedAt" value="' + dtVal + '">' +
- '<button class="btn" id="saveScheduleBtn" type="button">' + (next ? "حدّث الموعد" : "حط الموعد") + '</button>' +
- (next ? '<button class="btn ghost danger" id="clearScheduleBtn" type="button" style="width:100%;margin-top:10px">شل الموعد</button>' : '');
+ '<input type="datetime-local" id="schedAt">' +
+ '<button class="btn" id="saveScheduleBtn" type="button">أضف للجدول</button>';
  }
  return html + '</div>';
  }
  function bindScheduleCard(){
  var sb = $("saveScheduleBtn"); if(sb) sb.addEventListener("click", saveSchedule);
- var cb = $("clearScheduleBtn"); if(cb) cb.addEventListener("click", clearSchedule);
+ document.querySelectorAll("[data-start-scheduled]").forEach(function(btn){
+ btn.addEventListener("click", function(){ startScheduled(btn.getAttribute("data-start-scheduled")); });
+ });
+ document.querySelectorAll("[data-delete-scheduled]").forEach(function(btn){
+ btn.addEventListener("click", function(){ deleteSchedule(btn.getAttribute("data-delete-scheduled")); });
+ });
  }
  function openLeague(code){
  if(!findLeague(code)) return;
@@ -1339,11 +1595,13 @@
  if(live && !isPresident(league) && !state.seenLiveAlerts[live.id]){
  state.seenLiveAlerts[live.id] = true; saveLocal();
  notifyMatchStarted(league, live.teamA, live.teamB, false);
+ announceMatchStart(live);
  }
  checkScheduleDue(league);
  window.scrollTo({ top: 0, behavior: "smooth" });
  }
  function goHome(){
+ stopMic();
  currentCode = null;
  closeBroadcast();
  hero.hidden = false;
@@ -1364,7 +1622,7 @@
  var league = currentLeague();
  if(!league){ goHome(); return; }
  /* تحديث جاي من خويك ما يمسح اللي تكتبه الحين */
- var keepIds = ["teamA","teamB","scorerName","manualA","manualB","manualScoreA","manualScoreB","schedTeamA","schedTeamB","schedAt","registerName"];
+ var keepIds = ["teamA","teamB","scorerName","starName","manualA","manualB","manualScoreA","manualScoreB","manualStar","schedTeamA","schedTeamB","schedAt","registerName"];
  var keep = {};
  keepIds.forEach(function(id){ var el = $(id); if(el) keep[id] = el.value; });
  $("leagueName").textContent = league.name;
@@ -1396,7 +1654,7 @@
 
  if(!match){
  var president = isPresident(league);
- var next = league.nextMatch;
+ var next = scheduledOf(league)[0] || null;
  var startCard = president
  ? '<div class="card"><h2>مباراة مباشرة جديدة</h2>' +
  '<p class="sub">أنت الرئيس: حط اسم الفريقين وابدأ البث، وكل ما جابوا هدف اضغط زر «هدف!» ويزيد العداد على طول عند الكل.</p>' +
@@ -1461,10 +1719,16 @@
  '<button class="btn ghost" id="undoA" type="button">↩ تراجع عن هدف</button>' +
  '<button class="btn ghost" id="undoB" type="button">↩ تراجع عن هدف</button>' +
  '</div>'
+ + '<div class="star-row"><input type="text" id="starName" placeholder="نجم المباراة (اختياري)" maxlength="30" autocomplete="off" value="' + esc(match.star || "") + '">' +
+ '<button class="btn ghost" id="saveStarBtn" type="button">حفظ النجم</button></div>' +
+ '<div class="controls"><button class="btn ghost broadcast" id="micBtn" type="button">المايك: اسمعني — قل «هدف لـ' + esc(match.teamA) + '»</button></div>' +
+ '<div class="notif-hint">إذا فتحت الكاميرا بيبدأ تسجيل المباراة لحاله، وبنهايتها بيطلع لك زر حفظ/مشاركة الفيديو بقسم النتائج. سفاري آيفون يسجّل MP4 غالبًا، وغيره قد يطلع WebM.</div>' +
+ '<div class="notif-hint" id="micStatus">المايك للرئيس بس: شغّله وقل «الهددددف لـ[اسم الفريق]» وينحسب الهدف بنفسه. بصراحة دعم سفاري آيفون للاستماع محدود وقد ما يشتغل أصلًا، وذا حد المتصفح؛ زر «هدف!» باقي دايمًا.</div>'
  : '<div class="viewer-note">أنت تشوف بس، الرئيس يسجّل الأهداف من جواله. إذا جاء هدف بيطلع صوته هنا.</div>') +
 
  '<div class="controls">' +
  '<button class="btn ghost broadcast" id="broadcastBtn" type="button">وضع البث — شاشة نتيجة كبيرة</button>' +
+ '<button class="btn ghost broadcast" id="shareLiveImageBtn" type="button">صورة النتيجة للمشاركة</button>' +
  (isPresident(league) ? '<button class="btn ghost broadcast" id="cameraBtn" type="button">فتح الكاميرا — يصير هو البث</button>' : '') +
  (isPresident(league)
  ? '<button class="btn ghost" id="pauseBtn" type="button">' + (match.running ? "⏸ وقّف الوقت" : "▶ كمّل الوقت") + '</button>' +
@@ -1491,8 +1755,12 @@
  openBroadcast();
  startCamera();
  });
+ $("saveStarBtn").addEventListener("click", saveStar);
+ $("micBtn").addEventListener("click", toggleMic);
+ updateMicButtons();
  }
  $("broadcastBtn").addEventListener("click", openBroadcast);
+ $("shareLiveImageBtn").addEventListener("click", function(){ shareResultImage(match.id); });
  }
 
  function startMatch(){
@@ -1502,28 +1770,49 @@
  var a = $("teamA").value.trim(), b = $("teamB").value.trim();
  if(!a || !b){ toast("حط اسم الفريقين أول "); return; }
  if(a === b){ toast("الفريقين نفس الاسم؟ غيّر واحد منهم"); return; }
+ beginMatch(a, b, null);
+ }
+ function beginMatch(a, b, scheduledId){
+ var league = currentLeague();
+ if(!league || liveMatch(league)) return;
  var newId = uid();
  localStartedIds[newId] = true;
- league.matches.push({
+ var match = {
  id: newId, teamA: a, teamB: b, scoreA: 0, scoreB: 0,
  lineupA: assignedNames(league, "a"),
  lineupB: assignedNames(league, "b"),
  status: "live", period: 1, elapsed: 0, running: true,
- startedAt: now(), scorers: [], createdAt: Date.now()
+ startedAt: now(), scorers: [], star: "", createdAt: Date.now(), finishedAt: null
+ };
+ league.matches.push(match);
+ /* شل ذا الموعد من الجدول، ولو بدأ يدويًا نفس المواجهة المجدولة تنشال بعد */
+ league.scheduledMatches = scheduledOf(league).filter(function(x){
+ if(scheduledId) return x.id !== scheduledId;
+ return !((x.teamA === a && x.teamB === b) || (x.teamA === b && x.teamB === a));
  });
- league.nextMatch = null;
+ scheduledOf(league);
  state.seenLiveAlerts[newId] = true;
  save(); renderLeague();
  notifyMatchStarted(league, a, b, true);
+ announceMatchStart(match);
  }
-
- function addGoal(team){
+ function saveStar(){
+ if(!guardPresident()) return;
+ var match = liveMatch(currentLeague());
+ if(!match) return;
+ var name = $("starName").value.trim();
+ match.star = name;
+ save(); renderLeague();
+ toast(name ? "نجم المباراة: " + name : "انشال نجم المباراة");
+ if(name) announceCommentary("start", "", "نجم المباراة حتى الآن: " + name + ".");
+ }
+ function addGoal(team, scorerOverride){
  if(!guardPresident()) return;
  var league = currentLeague();
  var match = liveMatch(league);
  if(!match) return;
  var scorerInput = $("scorerName");
- var scorer = scorerInput ? scorerInput.value.trim() : "";
+ var scorer = scorerOverride != null ? String(scorerOverride).trim() : (scorerInput ? scorerInput.value.trim() : "");
  if(team === "a") match.scoreA++; else match.scoreB++;
  match.scorers = match.scorers || [];
  match.scorers.push({
@@ -1534,7 +1823,7 @@
  var teamName = team === "a" ? match.teamA : match.teamB;
  renderLeague();
  flashGoal("هدف! " + teamName + (scorer ? " — " + scorer : ""));
- speakGoal(teamName);
+ announceGoal(match, team, scorer);
  if(navigator.vibrate) navigator.vibrate(60);
  }
  function undoGoal(team){
@@ -1549,6 +1838,7 @@
  }
  }
  save(); renderLeague(); toast("تراجعت عن الهدف ↩");
+ announceCommentary("goal", "", "أُلغي الهدف. النتيجة الآن: " + scoreSpeech(match) + ".");
  }
  function flashGoal(text){
  var flash = $("goalFlash");
@@ -1568,6 +1858,9 @@
  match.running = true; match.startedAt = now();
  }
  save(); renderLeague();
+ announceCommentary("minute", "", match.running
+ ? "استؤنف اللعب في الدقيقة " + (Math.floor(elapsedSeconds(match) / 60) + 1) + "."
+ : "توقف الوقت في الدقيقة " + (Math.floor(elapsedSeconds(match) / 60) + 1) + ". النتيجة: " + scoreSpeech(match) + ".");
  }
  function togglePeriod(){
  if(!guardPresident()) return;
@@ -1576,6 +1869,10 @@
  match.period = match.period === 1 ? 2 : 1;
  save(); renderLeague();
  toast(periodText(match) + " ");
+ announceCommentary(match.period === 2 ? "secondHalf" : "start", "",
+ match.period === 2
+ ? "بدأ الشوط الثاني. النتيجة: " + scoreSpeech(match) + "."
+ : "رجعنا للشوط الأول. النتيجة: " + scoreSpeech(match) + ".");
  }
  function resetClock(){
  if(!guardPresident()) return;
@@ -1596,7 +1893,9 @@
  match.elapsed = elapsedSeconds(match);
  match.running = false; match.startedAt = null;
  match.status = "finished"; match.finishedAt = Date.now();
+ stopMic();
  save(); closeBroadcast(); renderLeague();
+ announceFullTime(match);
  toast("انتهت المباراة وانحفظت النتيجة ");
  switchTab("results");
  }
@@ -1607,28 +1906,121 @@
  if(!league || !match) return;
  if(!confirm("تلغي المباراة المباشرة بدون ما تنحفظ نتيجتها؟")) return;
  league.matches = league.matches.filter(function(m){ return m.id !== match.id; });
+ stopMic();
  save(); closeBroadcast(); renderLeague();
  toast("انلغت المباراة");
+ announceCommentary("fullTime", "", "أُلغيت المباراة بدون حفظ النتيجة.");
  }
 
  /* ===== النتائج ===== */
+ function finishedMatches(league){
+ return (league ? league.matches : []).filter(function(m){ return m.status === "finished"; });
+ }
+ function teamNamesList(league){
+ var seen = {}, names = [];
+ function add(name){ name = String(name || "").trim(); if(name && !seen[name]){ seen[name] = true; names.push(name); } }
+ (league ? league.matches : []).forEach(function(m){ add(m.teamA); add(m.teamB); });
+ scheduledOf(league).forEach(function(x){ add(x.teamA); add(x.teamB); });
+ return names.sort(function(a,b){ return a.localeCompare(b, "ar"); });
+ }
+ function populateTeamSelects(league){
+ var teams = teamNamesList(league);
+ var key = teams.join("|");
+ if(key !== lastTeamOptionsKey){
+ lastTeamOptionsKey = key;
+ $("resultTeamFilter").innerHTML = '<option value="">كل الفرق</option>' +
+ teams.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join("");
+ var opts = teams.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join("");
+ $("h2hTeamA").innerHTML = opts;
+ $("h2hTeamB").innerHTML = opts;
+ if(teams.indexOf(h2hTeamA) < 0) h2hTeamA = teams[0] || "";
+ if(teams.indexOf(h2hTeamB) < 0 || h2hTeamB === h2hTeamA) h2hTeamB = teams.filter(function(t){ return t !== h2hTeamA; })[0] || "";
+ if(teams.indexOf(resultsTeam) < 0) resultsTeam = "";
+ }
+ $("resultTeamFilter").value = resultsTeam;
+ $("h2hTeamA").value = h2hTeamA;
+ $("h2hTeamB").value = h2hTeamB;
+ }
+ function renderHeadToHead(){
+ var league = currentLeague();
+ var area = $("h2hArea");
+ if(!league || !area) return;
+ var teams = teamNamesList(league);
+ if(teams.length < 2){
+ area.innerHTML = '<div class="empty" style="margin-top:14px">سجل المواجهات يطلع بعد ما تلعبون مباريات بين فريقين على الأقل.</div>';
+ return;
+ }
+ if(!h2hTeamA || !h2hTeamB || h2hTeamA === h2hTeamB){
+ area.innerHTML = '<div class="empty" style="margin-top:14px">اختر فريقين مختلفين وبيطلع سجل مواجهاتهم.</div>';
+ return;
+ }
+ var meetings = finishedMatches(league).filter(function(m){
+ return (m.teamA === h2hTeamA && m.teamB === h2hTeamB) ||
+ (m.teamA === h2hTeamB && m.teamB === h2hTeamA);
+ }).sort(function(a,b){ return (b.finishedAt || b.createdAt || 0) - (a.finishedAt || a.createdAt || 0); });
+ if(!meetings.length){
+ area.innerHTML = '<div class="empty" style="margin-top:14px">ما تقابلوا ' + esc(h2hTeamA) + ' و' + esc(h2hTeamB) + ' في مباراة منتهية للحين.</div>';
+ return;
+ }
+ var winsA = 0, winsB = 0, draws = 0, goalsA = 0, goalsB = 0;
+ meetings.forEach(function(m){
+ var ga = m.teamA === h2hTeamA ? m.scoreA : m.scoreB;
+ var gb = m.teamA === h2hTeamA ? m.scoreB : m.scoreA;
+ goalsA += ga; goalsB += gb;
+ if(ga > gb) winsA++; else if(gb > ga) winsB++; else draws++;
+ });
+ area.innerHTML =
+ '<div class="h2h-summary">' +
+ '<div class="box"><div class="num">' + winsA + '</div><div class="lbl">فوز ' + esc(h2hTeamA) + '</div></div>' +
+ '<div class="box"><div class="num">' + draws + '</div><div class="lbl">تعادل</div></div>' +
+ '<div class="box"><div class="num">' + winsB + '</div><div class="lbl">فوز ' + esc(h2hTeamB) + '</div></div>' +
+ '</div>' +
+ '<div class="h2h-list">تقابلوا ' + meetings.length + ' مرة · الأهداف ' + goalsA + ' - ' + goalsB + '<br>' +
+ meetings.slice(0,8).map(function(m){
+ var when = m.finishedAt ? new Date(m.finishedAt).toLocaleDateString("ar-SA", { day:"numeric", month:"long" }) : "";
+ return esc(m.teamA) + ' <b>' + m.scoreA + ' - ' + m.scoreB + '</b> ' + esc(m.teamB) +
+ (m.star ? ' · النجم ' + esc(m.star) : '') + (when ? ' · ' + esc(when) : '');
+ }).join("<br>") + '</div>';
+ }
  function renderResults(){
  var league = currentLeague();
  var box = $("resultsList");
  if(!league){ box.innerHTML = ""; return; }
- var finished = league.matches
- .filter(function(m){ return m.status === "finished"; })
- .sort(function(a,b){ return (b.finishedAt || b.createdAt || 0) - (a.finishedAt || a.createdAt || 0); });
- if(!finished.length){
+ populateTeamSelects(league);
+ renderHeadToHead();
+ var all = finishedMatches(league);
+ var query = normalizeArabicText(resultsQuery);
+ var finished = all.filter(function(m){
+ if(resultsTeam && m.teamA !== resultsTeam && m.teamB !== resultsTeam) return false;
+ if(!query) return true;
+ var hay = normalizeArabicText([m.teamA, m.teamB, m.star || ""]
+ .concat((m.scorers || []).map(function(x){ return x.name || ""; })).join(" "));
+ return hay.indexOf(query) >= 0;
+ });
+ finished.sort(function(a,b){
+ var ta = a.finishedAt || a.createdAt || 0, tb = b.finishedAt || b.createdAt || 0;
+ if(resultsSort === "old") return ta - tb;
+ if(resultsSort === "goals") return ((b.scoreA + b.scoreB) - (a.scoreA + a.scoreB)) || (tb - ta);
+ if(resultsSort === "margin") return (Math.abs(b.scoreA - b.scoreB) - Math.abs(a.scoreA - a.scoreB)) || (tb - ta);
+ return tb - ta;
+ });
+ $("resultsCount").textContent = all.length
+ ? "يعرض " + finished.length + " من " + all.length + " نتيجة"
+ : "";
+ if(!all.length){
  box.innerHTML = '<div class="empty">ما فيه نتائج منتهية للحين <br>العبوا مباراة مباشرة أو أضف نتيجة جاهزة فوق.</div>';
+ return;
+ }
+ if(!finished.length){
+ box.innerHTML = '<div class="empty">ما لقيت نتائج تطابق بحثك <br>جرّب اسمًا ثانيًا أو شل الفرز.</div>';
  return;
  }
  box.innerHTML = finished.map(function(m){
  var when = m.finishedAt ? new Date(m.finishedAt).toLocaleDateString("ar-SA", { day:"numeric", month:"long" }) : "";
  var scorers = (m.scorers && m.scorers.length)
- ? m.scorers.map(function(s){
- var tn = s.team === "a" ? m.teamA : m.teamB;
- return " " + esc(s.name || tn) + " '" + s.minute;
+ ? m.scorers.map(function(sc){
+ var tn = sc.team === "a" ? m.teamA : m.teamB;
+ return " " + esc(sc.name || tn) + " '" + sc.minute;
  }).join(" · ")
  : "";
  var winner = m.scoreA > m.scoreB ? ("فاز " + m.teamA + " ")
@@ -1640,17 +2032,39 @@
  '<div class="tname"> ' + esc(m.teamB) + '</div>' +
  '</div>' +
  '<div class="result-meta">' + esc(winner) + (when ? ' · ' + esc(when) : '') +
+ (m.star ? '<br><span class="star-badge">نجم المباراة: ' + esc(m.star) + '</span>' : '') +
  (scorers ? '<br>' + scorers : '') + '</div>' +
  lineupsHtml(m) +
- (isPresident(league) ? '<div class="result-actions"><button class="btn ghost danger" type="button" data-delete-match="' + esc(m.id) + '">حذف النتيجة</button></div>' : '') +
- '</div>';
+ '<div class="result-actions">' +
+ '<button class="btn ghost" type="button" data-share-match="' + esc(m.id) + '">صورة النتيجة</button>' +
+ (isPresident(league)
+ ? '<button class="btn ghost" type="button" data-star-match="' + esc(m.id) + '">' + (m.star ? "غيّر النجم" : "نجم المباراة") + '</button>' +
+ '<button class="btn ghost danger" type="button" data-delete-match="' + esc(m.id) + '">حذف النتيجة</button>'
+ : '') +
+ '</div></div>';
  }).join("");
+ box.querySelectorAll("[data-share-match]").forEach(function(btn){
+ btn.addEventListener("click", function(){ shareResultImage(btn.getAttribute("data-share-match")); });
+ });
+ box.querySelectorAll("[data-star-match]").forEach(function(btn){
+ btn.addEventListener("click", function(){
+ if(!guardPresident()) return;
+ var league2 = currentLeague();
+ var m = league2.matches.filter(function(x){ return x.id === btn.getAttribute("data-star-match"); })[0];
+ if(!m) return;
+ var name = prompt("مين نجم مباراة " + m.teamA + " - " + m.teamB + "؟ اتركها فاضية لشيل النجم.", m.star || "");
+ if(name == null) return;
+ m.star = name.trim().slice(0,30);
+ save(); renderLeague();
+ toast(m.star ? "نجم المباراة: " + m.star : "انشال نجم المباراة");
+ });
+ });
  box.querySelectorAll("[data-delete-match]").forEach(function(btn){
  btn.addEventListener("click", function(){
  if(!guardPresident()) return;
  var league2 = currentLeague();
  if(!league2) return;
- if(confirm("تحذف ذي النتيجة؟ بيروح أثرها من الترتيب.")){
+ if(confirm("تحذف ذي النتيجة؟ بيروح أثرها من الترتيب والهدافين.")){
  var id = btn.getAttribute("data-delete-match");
  league2.matches = league2.matches.filter(function(m){ return m.id !== id; });
  save(); renderLeague(); toast("انحذفت النتيجة");
@@ -1670,15 +2084,62 @@
  league.matches.push({
  id: uid(), teamA: a, teamB: b, scoreA: sa, scoreB: sb,
  status: "finished", period: 2, elapsed: 0, running: false,
- startedAt: null, scorers: [], createdAt: Date.now(), finishedAt: Date.now()
+ startedAt: null, scorers: [], star: $("manualStar").value.trim(),
+ createdAt: Date.now(), finishedAt: Date.now()
  });
  save();
  $("manualA").value = ""; $("manualB").value = "";
- $("manualScoreA").value = "0"; $("manualScoreB").value = "0";
+ $("manualScoreA").value = "0"; $("manualScoreB").value = "0"; $("manualStar").value = "";
  renderLeague();
  toast("انحفظت النتيجة: " + a + " " + sa + " - " + sb + " " + b + " ");
  }
 
+
+ function topScorersHtml(league){
+ var byName = {};
+ finishedMatches(league).forEach(function(m){
+ (m.scorers || []).forEach(function(sc){
+ var name = String(sc.name || "").trim();
+ if(!name) return;
+ var key = normalizeArabicText(name);
+ if(!byName[key]) byName[key] = { name: name, goals: 0, teams: {}, matches: {} };
+ byName[key].name = name;
+ byName[key].goals++;
+ byName[key].teams[sc.team === "a" ? m.teamA : m.teamB] = true;
+ byName[key].matches[m.id] = true;
+ });
+ });
+ var rows = Object.keys(byName).map(function(k){ return byName[k]; }).sort(function(a,b){
+ return (b.goals - a.goals) ||
+ (Object.keys(a.matches).length - Object.keys(b.matches).length) ||
+ a.name.localeCompare(b.name, "ar");
+ }).slice(0,10);
+ var stars = {};
+ finishedMatches(league).forEach(function(m){
+ var name = String(m.star || "").trim();
+ if(name) stars[name] = (stars[name] || 0) + 1;
+ });
+ var starRows = Object.keys(stars).map(function(n){ return { name: n, count: stars[n] }; })
+ .sort(function(a,b){ return (b.count - a.count) || a.name.localeCompare(b.name, "ar"); }).slice(0,5);
+ var html = '<div class="card" style="margin-top:16px"><h2>هدافين الدوري</h2>';
+ if(!rows.length){
+ html += '<p class="sub">ما فيه هدافين مسجلين للحين. اكتب اسم الهداف قبل ضغطة «هدف!» وبيطلع هنا.</p>';
+ } else {
+ html += rows.map(function(r, i){
+ return '<div class="scorer-item"><span class="rank">' + (i + 1) + '</span>' +
+ '<div><div class="scorer-name">' + esc(r.name) + '</div>' +
+ '<div class="scorer-team">' + esc(Object.keys(r.teams).join(" · ")) +
+ ' · سجّل في ' + Object.keys(r.matches).length + ' مباراة</div></div>' +
+ '<div class="scorer-goals">' + r.goals + '<small>هدف</small></div></div>';
+ }).join("");
+ }
+ if(starRows.length){
+ html += '<h2 style="margin-top:20px">الأكثر نجومية</h2><p class="sub">' +
+ starRows.map(function(r){ return '<span class="star-badge">' + esc(r.name) + ' · ' + r.count + '</span>'; }).join(" ") +
+ '</p>';
+ }
+ return html + '</div>';
+ }
  /* ===== الترتيب ===== */
  function renderStandings(){
  var league = currentLeague();
@@ -1705,7 +2166,7 @@
  x.name.localeCompare(y.name, "ar");
  });
  if(!rows.length){
- box.innerHTML = '<div class="empty">الترتيب فاضي للحين <br>أول ما تنتهي مباراة بيطلع ترتيب الفرق بالنقاط هنا.</div>';
+ box.innerHTML = '<div class="empty">الترتيب فاضي للحين <br>أول ما تنتهي مباراة بيطلع ترتيب الفرق بالنقاط هنا.</div>' + topScorersHtml(league);
  return;
  }
  box.innerHTML = '<div class="table-wrap"><table>' +
@@ -1717,7 +2178,185 @@
  '<td>' + r.played + '</td><td>' + r.won + '</td><td>' + r.drawn + '</td><td>' + r.lost + '</td>' +
  '<td>' + r.gf + '</td><td>' + r.ga + '</td><td>' + (diff > 0 ? "+" + diff : diff) + '</td>' +
  '<td class="pts">' + r.pts + '</td></tr>';
- }).join("") + '</tbody></table></div>';
+ }).join("") + '</tbody></table></div>' + topScorersHtml(league);
+ }
+
+ /* ===== مشاركة رمز الدوري برسالة جاهزة ===== */
+ function shareLeague(){
+ var league = currentLeague();
+ if(!league) return;
+ var url = location.origin + location.pathname;
+ var text = "ادخل دوري «" + league.name + "» في نتائج بدون ظلم\n" +
+ "رمز الدوري: " + league.code + "\n" +
+ "افتح الرابط وحط اسمك والرمز وبتدخل معنا: " + url;
+ if(navigator.share){
+ navigator.share({ title: "نتائج بدون ظلم — " + league.name, text: text, url: url })
+ .catch(function(err){ if(err && err.name !== "AbortError") copyShareText(text); });
+ } else {
+ copyShareText(text);
+ }
+ }
+ function copyShareText(text){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+ navigator.clipboard.writeText(text).then(function(){
+ toast("اننسخت رسالة الدعوة، الصقها لأخوياك");
+ }).catch(function(){ toast("ما قدرت أنسخ، انسخ الرمز من فوق"); });
+ } else {
+ toast("انسخ الرمز من فوق وعطه أخوياك");
+ }
+ }
+
+ /* ===== صورة نتيجة للمشاركة ===== */
+ function fitCanvasFont(ctx, text, maxWidth, baseSize, weight, family){
+ var size = baseSize;
+ while(size > 24){
+ ctx.font = weight + " " + size + "px " + family;
+ if(ctx.measureText(text).width <= maxWidth) break;
+ size -= 4;
+ }
+ return size;
+ }
+ function drawCanvasBall(ctx, x, y, r){
+ ctx.save();
+ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+ ctx.fillStyle = "#f4f7f5"; ctx.fill();
+ ctx.clip();
+ ctx.fillStyle = "#123528";
+ ctx.beginPath();
+ for(var i = 0; i < 5; i++){
+ var ang = -Math.PI / 2 + i * (Math.PI * 2 / 5);
+ var px = x + Math.cos(ang) * r * 0.42, py = y + Math.sin(ang) * r * 0.42;
+ if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.closePath(); ctx.fill();
+ ctx.strokeStyle = "#123528"; ctx.lineWidth = Math.max(3, r * 0.07);
+ for(var j = 0; j < 5; j++){
+ var a2 = -Math.PI / 2 + j * (Math.PI * 2 / 5);
+ ctx.beginPath();
+ ctx.moveTo(x + Math.cos(a2) * r * 0.42, y + Math.sin(a2) * r * 0.42);
+ ctx.lineTo(x + Math.cos(a2) * r, y + Math.sin(a2) * r);
+ ctx.stroke();
+ }
+ ctx.restore();
+ }
+ function shareResultImage(matchId){
+ var league = currentLeague();
+ if(!league) return;
+ var match = league.matches.filter(function(m){ return m.id === matchId; })[0];
+ if(!match){ toast("ما لقيت المباراة"); return; }
+ var ready = Promise.resolve();
+ if(document.fonts && document.fonts.load){
+ ready = Promise.race([
+ Promise.all([
+ document.fonts.load('700 80px "ThmanyahSerifDisplay"'),
+ document.fonts.load('900 80px "ThmanyahSans"'),
+ document.fonts.load('700 40px "ThmanyahSans"')
+ ]),
+ new Promise(function(res){ setTimeout(res, 600); })
+ ]).catch(function(){});
+ }
+ ready.then(function(){
+ var W = 1080, H = 1350;
+ var canvas = document.createElement("canvas");
+ canvas.width = W; canvas.height = H;
+ var ctx = canvas.getContext("2d");
+ var grad = ctx.createLinearGradient(0, 0, 0, H);
+ grad.addColorStop(0, "#0b3d29"); grad.addColorStop(0.55, "#072a1d"); grad.addColorStop(1, "#04170f");
+ ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+ ctx.fillStyle = "rgba(255,255,255,0.045)";
+ for(var x = 0; x < W; x += 128) ctx.fillRect(x, 0, 64, H);
+ ctx.strokeStyle = "rgba(255,255,255,0.10)"; ctx.lineWidth = 3;
+ ctx.beginPath(); ctx.arc(W / 2, 620, 300, 0, Math.PI * 2); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(0, 620); ctx.lineTo(W, 620); ctx.stroke();
+ ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ drawCanvasBall(ctx, W / 2, 150, 62);
+ ctx.fillStyle = "#ffffff";
+ fitCanvasFont(ctx, "نتائج بدون ظلم", 900, 84, "700", '"ThmanyahSerifDisplay","ThmanyahSans",sans-serif');
+ ctx.fillText("نتائج بدون ظلم", W / 2, 285);
+ ctx.fillStyle = "#b9d8c5";
+ fitCanvasFont(ctx, league.name, 900, 44, "700", '"ThmanyahSans",sans-serif');
+ ctx.fillText(league.name, W / 2, 365);
+ var label = match.status === "live"
+ ? "النتيجة المباشرة · الدقيقة " + (Math.floor(elapsedSeconds(match) / 60) + 1) + " · " + periodText(match)
+ : "النتيجة النهائية";
+ ctx.fillStyle = match.status === "live" ? "#ff3b47" : "#ffd21f";
+ ctx.font = '900 42px "ThmanyahSans",sans-serif';
+ ctx.fillText(label, W / 2, 445);
+ function teamCard(cx, name, score, border){
+ ctx.save();
+ ctx.beginPath();
+ var rx = cx - 215, ry = 510, rw = 430, rh = 430, rr = 42;
+ ctx.moveTo(rx + rr, ry);
+ ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
+ ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, rr);
+ ctx.arcTo(rx, ry + rh, rx, ry, rr);
+ ctx.arcTo(rx, ry, rx + rw, ry, rr);
+ ctx.closePath();
+ ctx.fillStyle = "rgba(0,0,0,0.34)"; ctx.fill();
+ ctx.strokeStyle = border; ctx.lineWidth = 4; ctx.stroke();
+ ctx.fillStyle = "#ffffff";
+ fitCanvasFont(ctx, name, 380, 58, "700", '"ThmanyahSerifDisplay","ThmanyahSans",sans-serif');
+ ctx.fillText(name, cx, 610);
+ ctx.font = '900 250px "ThmanyahSans",sans-serif';
+ ctx.fillText(String(score), cx, 800);
+ ctx.restore();
+ }
+ teamCard(790, match.teamA, match.scoreA, "rgba(255,210,31,0.75)");
+ teamCard(290, match.teamB, match.scoreB, "rgba(91,155,255,0.80)");
+ ctx.fillStyle = "#8fb7a0"; ctx.font = '900 64px "ThmanyahSans",sans-serif';
+ ctx.fillText("-", W / 2, 725);
+ var y = 1010;
+ if(match.star){
+ ctx.fillStyle = "#ffeeb0";
+ fitCanvasFont(ctx, "نجم المباراة: " + match.star, 920, 46, "900", '"ThmanyahSans",sans-serif');
+ ctx.fillText("نجم المباراة: " + match.star, W / 2, y);
+ y += 72;
+ }
+ var scorerText = (match.scorers || []).map(function(sc){
+ var tn = sc.team === "a" ? match.teamA : match.teamB;
+ return (sc.name || tn) + " '" + sc.minute;
+ }).join(" · ");
+ if(scorerText){
+ ctx.fillStyle = "#b9d8c5";
+ fitCanvasFont(ctx, scorerText, 940, 38, "700", '"ThmanyahSans",sans-serif');
+ ctx.fillText(scorerText, W / 2, y);
+ y += 66;
+ }
+ var when = match.finishedAt || match.createdAt;
+ if(when){
+ ctx.fillStyle = "#8fb7a0"; ctx.font = '700 34px "ThmanyahSans",sans-serif';
+ try{ ctx.fillText(new Date(when).toLocaleDateString("ar-SA", { weekday:"long", day:"numeric", month:"long" }), W / 2, y); }
+ catch(e){}
+ }
+ ctx.fillStyle = "rgba(255,255,255,0.72)";
+ ctx.font = '700 34px "ThmanyahSans",sans-serif';
+ ctx.fillText("حقوق هذا الموقع تعود إلى أبو عبود", W / 2, H - 62);
+ canvas.toBlob(function(blob){
+ if(!blob){ toast("ما قدرت أجهّز الصورة، جرّب مرة ثانية"); return; }
+ var file = null;
+ try{ file = new File([blob], "nataej-result.png", { type: "image/png" }); }catch(e){}
+ var shareText = match.teamA + " " + match.scoreA + " - " + match.scoreB + " " + match.teamB +
+ " · " + league.name + " · نتائج بدون ظلم";
+ if(file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))){
+ navigator.share({ title: "نتائج بدون ظلم", text: shareText, files: [file] })
+ .then(function(){ toast("انشاركت صورة النتيجة"); })
+ .catch(function(err){
+ if(err && err.name === "AbortError") return;
+ downloadResultImage(blob);
+ });
+ } else {
+ downloadResultImage(blob);
+ }
+ }, "image/png");
+ });
+ }
+ function downloadResultImage(blob){
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement("a");
+ a.href = url; a.download = "nataej-result.png";
+ document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+ toast("انحفظت صورة النتيجة، شاركها من ملفاتك");
  }
 
  /* ===== إشعار بدء المباراة ===== */
@@ -1793,6 +2432,311 @@
  });
  }
 
+
+ /* ===== مايك الرئيس: قل «الهددددف لـ[اسم الفريق]» وينحسب =====
+    يعتمد على Web Speech Recognition بالمتصفح؛ سفاري آيفون دعمه محدود وقد ما يشتغل، وذا حد المتصفح. */
+ function normalizeArabicText(text){
+ return String(text || "")
+ .replace(/[\u064B-\u0652\u0640]/g, "")
+ .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+ .replace(/[^\u0600-\u06FF0-9a-zA-Z ]/g, " ")
+ .replace(/\s+/g, " ").trim().toLowerCase();
+ }
+ function micSupported(){
+ return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+ }
+ function setMicStatus(text){
+ var el = $("micStatus");
+ if(el) el.textContent = text;
+ }
+ function updateMicButtons(){
+ var label = micWanted ? "المايك شغال: قل «الهددددف لـ[اسم الفريق]» — اضغط للإيقاف" : "المايك: اسمعني";
+ var b = $("micBtn"); if(b) b.textContent = label;
+ var bc = $("bcMicBtn");
+ if(bc){
+ bc.hidden = !isPresident(currentLeague()) || !liveMatch(currentLeague());
+ bc.textContent = micWanted ? "إيقاف المايك" : "المايك: اسمعني";
+ }
+ }
+ function stopMic(){
+ micWanted = false;
+ clearTimeout(micRestartTimer);
+ if(micRecognition){
+ try{ micRecognition.stop(); }catch(e){}
+ micRecognition = null;
+ }
+ updateMicButtons();
+ }
+ function toggleMic(){
+ if(!guardPresident()) return;
+ if(micWanted){
+ stopMic();
+ setMicStatus("وقف المايك. زر «هدف!» باقي، أو شغّل المايك وقل «الهددددف لـ[اسم الفريق]».");
+ toast("وقف المايك");
+ return;
+ }
+ if(!micSupported()){
+ setMicStatus("متصفحك ما يدعم الاستماع الصوتي هنا. بصراحة دعم سفاري آيفون محدود وقد ما يشتغل أصلًا، وذا حد المتصفح؛ استخدم زر «هدف!» أو جرّب متصفحًا يدعم Web Speech Recognition.");
+ toast("المايك ما يشتغل بهالمتصفح، زر الهدف باقي");
+ return;
+ }
+ micWanted = true;
+ startMic();
+ }
+ function startMic(){
+ if(!micWanted || micRecognition) return;
+ var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if(!SR){ micWanted = false; updateMicButtons(); return; }
+ var rec;
+ try{ rec = new SR(); }catch(e){ micWanted = false; updateMicButtons(); return; }
+ micRecognition = rec;
+ rec.lang = "ar-SA";
+ rec.continuous = true;
+ rec.interimResults = true;
+ rec.maxAlternatives = 3;
+ rec.onstart = function(){
+ updateMicButtons();
+ setMicStatus("المايك يسمعك الحين يا الرئيس، قل «الهددددف لـ[اسم الفريق]» وينحسب الهدف بنفسه.");
+ };
+ rec.onresult = function(event){
+ if(Date.now() < micIgnoreUntil) return;
+ for(var i = event.resultIndex; i < event.results.length; i++){
+ var result = event.results[i];
+ var heard = result[0] ? result[0].transcript : "";
+ if(!result.isFinal){
+ if(heard) setMicStatus("أسمعك: " + heard);
+ /* إذا قال «الهددددف» واسم الفريق بوضوح نلتقطها على طول بدون انتظار نهاية الجملة */
+ var interim = collapseRepeated(normalizeArabicText(heard));
+ var liveNow = liveMatch(currentLeague());
+ if(liveNow && /هدف/.test(interim) &&
+ (teamHeardIn(heard, liveNow.teamA) !== teamHeardIn(heard, liveNow.teamB))){
+ handleMicSpeech(heard);
+ }
+ continue;
+ }
+ handleMicSpeech(heard);
+ }
+ };
+ rec.onerror = function(event){
+ var err = event && event.error ? event.error : "";
+ if(err === "not-allowed" || err === "service-not-allowed"){
+ micWanted = false;
+ setMicStatus("ما عطيت الموقع إذن المايك، فعّله من إعدادات المتصفح وجرّب مرة ثانية. وإذا كنت بسفاري آيفون فدعمه محدود وقد ما يشتغل أصلًا.");
+ toast("المايك يحتاج إذن من المتصفح");
+ } else if(err === "audio-capture"){
+ micWanted = false;
+ setMicStatus("ما لقيت مايك بهذا الجهاز، زر «هدف!» باقي.");
+ } else if(err && err !== "no-speech" && err !== "aborted"){
+ setMicStatus("المايك واجه مشكلة (" + err + ") وبيحاول يرجع. دعم سفاري آيفون محدود، وزر «هدف!» باقي دايمًا.");
+ }
+ updateMicButtons();
+ };
+ rec.onend = function(){
+ if(micRecognition === rec) micRecognition = null;
+ updateMicButtons();
+ if(micWanted && isPresident(currentLeague()) && liveMatch(currentLeague())){
+ clearTimeout(micRestartTimer);
+ micRestartTimer = setTimeout(startMic, 450);
+ } else if(micWanted){
+ micWanted = false; updateMicButtons();
+ }
+ };
+ try{ rec.start(); }
+ catch(e){
+ micRecognition = null;
+ if(micWanted){
+ clearTimeout(micRestartTimer);
+ micRestartTimer = setTimeout(startMic, 700);
+ }
+ }
+ updateMicButtons();
+ }
+ function collapseRepeated(text){
+ return String(text || "").replace(/(.)\1+/g, "$1");
+ }
+ function teamHeardIn(text, teamName){
+ var heard = " " + collapseRepeated(normalizeArabicText(text)) + " ";
+ var full = collapseRepeated(normalizeArabicText(teamName));
+ if(full && heard.indexOf(full) >= 0) return true;
+ var short = full.replace(/^فريق\s+/, "");
+ if(short && short !== full && heard.indexOf(short) >= 0) return true;
+ var words = short.split(" ").filter(function(w){ return w.length > 2 && w !== "فريق"; });
+ return words.length > 0 && words.every(function(w){ return heard.indexOf(" " + w + " ") >= 0 || heard.indexOf(w) >= 0; });
+ }
+ function handleMicSpeech(heard){
+ var league = currentLeague();
+ var match = liveMatch(league);
+ if(!match || !isPresident(league)) return;
+ var text = collapseRepeated(normalizeArabicText(heard));
+ /* «الهددددف» بأي مدّ تنحسب هدف: نطوي الحروف المكررة قبل المطابقة */
+ if(!/(هدف|سجل|سجلوا|جابوا)/.test(text)){
+ setMicStatus("سمعتك: «" + heard + "» — قل «الهددددف لـ" + match.teamA + "» أو «الهددددف لـ" + match.teamB + "».");
+ return;
+ }
+ var isA = teamHeardIn(heard, match.teamA);
+ var isB = teamHeardIn(heard, match.teamB);
+ if(isA && isB){
+ setMicStatus("سمعت الفريقين مع بعض، ما حسبت شي عشان ما يصير ظلم. قلها مرة ثانية بوضوح.");
+ toast("ما فهمت لأي فريق، قلها مرة ثانية");
+ return;
+ }
+ if(!isA && !isB){
+ setMicStatus("سمعت «هدف» بس ما عرفت الفريق. قل «الهددددف لـ" + match.teamA + "» أو «الهددددف لـ" + match.teamB + "».");
+ toast("سمعت هدف، بس لأي فريق؟");
+ return;
+ }
+ if(Date.now() - micLastGoalAt < 4000) return; /* منع تكرار نفس الجملة */
+ var scorerMatch = String(heard).match(/(?:سجّله|سجله|سجّلها|سجلها)\s+(.+)$/);
+ var scorer = scorerMatch ? scorerMatch[1].trim().slice(0,30) : "";
+ micLastGoalAt = Date.now();
+ micIgnoreUntil = Date.now() + 8000;
+ var team = isA ? "a" : "b";
+ var teamName = isA ? match.teamA : match.teamB;
+ /* نوقف الاستماع وقت تأكيد المعلّق عشان ما يسمع نفسه، وبعدها يرجع لحاله */
+ if(micRecognition){ try{ micRecognition.stop(); }catch(e){} }
+ addGoal(team, scorer);
+ setMicStatus("انحسب هدف لـ" + teamName + (scorer ? "، سجّله " + scorer : "") + ". المايك بيرجع يسمعك بعد التأكيد.");
+ toast("انحسب هدف لـ" + teamName + " بالمايك");
+ }
+
+ /* ===== تسجيل المباراة بكاميرا الرئيس =====
+    سفاري آيفون يسجّل MP4 غالبًا، وغيره من المتصفحات قد يطلع WebM، وذا حد المتصفح. */
+ function recordMimeType(){
+ if(typeof MediaRecorder === "undefined") return "";
+ var candidates = [
+ "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4",
+ "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"
+ ];
+ for(var i = 0; i < candidates.length; i++){
+ try{ if(MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; }catch(e){}
+ }
+ return "";
+ }
+ function isRecording(){
+ return !!(mediaRecorder && mediaRecorder.state === "recording");
+ }
+ function updateRecordButtons(){
+ var btn = $("bcRecordBtn");
+ var status = $("bcRecordStatus");
+ var president = isPresident(currentLeague());
+ if(btn){
+ btn.hidden = !president || !camStream;
+ btn.textContent = isRecording() ? "وقّف التسجيل" : "ابدأ تسجيل المباراة";
+ }
+ if(status){
+ if(isRecording()){
+ var secs = Math.floor((Date.now() - recordStartedAt) / 1000);
+ status.textContent = "يسجّل المباراة الحين " + formatClock(secs) +
+ " · " + (recordMime.indexOf("mp4") >= 0 ? "MP4" : "WebM");
+ } else if(president && camStream && typeof MediaRecorder === "undefined"){
+ status.textContent = "متصفحك ما يدعم تسجيل الفيديو من الموقع.";
+ } else {
+ status.textContent = "";
+ }
+ }
+ }
+ function startRecording(manual){
+ var league = currentLeague();
+ var match = liveMatch(league);
+ if(!isPresident(league) || !camStream || isRecording()) return false;
+ if(typeof MediaRecorder === "undefined"){
+ if(manual) toast("متصفحك ما يدعم تسجيل الفيديو من الموقع");
+ updateRecordButtons();
+ return false;
+ }
+ if(!manual && match && recordOptOutMatchId === match.id) return false;
+ recordMime = recordMimeType();
+ try{
+ mediaRecorder = recordMime
+ ? new MediaRecorder(camStream, { mimeType: recordMime, videoBitsPerSecond: 2500000 })
+ : new MediaRecorder(camStream);
+ }catch(e){
+ try{ mediaRecorder = new MediaRecorder(camStream); recordMime = mediaRecorder.mimeType || ""; }
+ catch(e2){ if(manual) toast("ما اشتغل تسجيل الفيديو بهالمتصفح"); return false; }
+ }
+ recordMime = mediaRecorder.mimeType || recordMime || "video/webm";
+ recordChunks = [];
+ recordStartedAt = Date.now();
+ var matchLabel = match ? (match.teamA + " ضد " + match.teamB) : "المباراة";
+ mediaRecorder.ondataavailable = function(event){
+ if(event.data && event.data.size) recordChunks.push(event.data);
+ };
+ mediaRecorder.onstop = function(){
+ var type = recordMime || "video/webm";
+ var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+ recordedBlob = new Blob(recordChunks, { type: type });
+ recordChunks = [];
+ if(recordedUrl) URL.revokeObjectURL(recordedUrl);
+ recordedUrl = URL.createObjectURL(recordedBlob);
+ recordedName = "nataej-match-" + new Date().toISOString().slice(0,19).replace(/[:T]/g, "-") + "." + ext;
+ mediaRecorder = null;
+ showRecordingCard(matchLabel, ext);
+ updateRecordButtons();
+ toast("جهز فيديو المباراة، احفظه من قسم النتائج");
+ };
+ try{
+ mediaRecorder.start(1000);
+ }catch(e){
+ mediaRecorder = null;
+ if(manual) toast("ما اشتغل تسجيل الفيديو بهالمتصفح");
+ return false;
+ }
+ updateRecordButtons();
+ toast("بدأ تسجيل المباراة " + (recordMime.indexOf("mp4") >= 0 ? "MP4" : "WebM"));
+ return true;
+ }
+ function stopRecording(manual){
+ var match = liveMatch(currentLeague());
+ if(manual && match) recordOptOutMatchId = match.id;
+ if(isRecording()){
+ try{ mediaRecorder.stop(); }catch(e){}
+ } else if(mediaRecorder && mediaRecorder.state === "paused"){
+ try{ mediaRecorder.stop(); }catch(e){}
+ }
+ updateRecordButtons();
+ }
+ function showRecordingCard(matchLabel, ext){
+ var card = $("recordingCard");
+ if(!card || !recordedBlob) return;
+ card.hidden = false;
+ var sizeMb = (recordedBlob.size / (1024 * 1024)).toFixed(1);
+ $("recordingInfo").textContent = matchLabel + " · صيغة " + ext.toUpperCase() +
+ " · الحجم " + sizeMb + " ميجا. احفظه قبل ما تقفل الصفحة.";
+ var video = $("recordingVideo");
+ video.src = recordedUrl;
+ }
+ function shareRecording(){
+ if(!recordedBlob){ toast("ما فيه تسجيل جاهز للحين"); return; }
+ var file = null;
+ try{ file = new File([recordedBlob], recordedName, { type: recordedBlob.type }); }catch(e){}
+ if(file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))){
+ navigator.share({ title: "فيديو المباراة — نتائج بدون ظلم", files: [file] })
+ .then(function(){ toast("انشارك فيديو المباراة"); })
+ .catch(function(err){
+ if(err && err.name === "AbortError") return;
+ downloadRecording();
+ });
+ } else {
+ downloadRecording();
+ }
+ }
+ function downloadRecording(){
+ if(!recordedBlob) return;
+ var a = document.createElement("a");
+ a.href = recordedUrl; a.download = recordedName;
+ document.body.appendChild(a); a.click(); a.remove();
+ toast("انحفظ فيديو المباراة بجهازك");
+ }
+ function deleteRecording(){
+ if(!recordedBlob) return;
+ if(!confirm("تحذف فيديو المباراة؟ ما بيبقى له نسخة بالموقع.")) return;
+ recordedBlob = null; recordedName = "";
+ if(recordedUrl) URL.revokeObjectURL(recordedUrl);
+ recordedUrl = "";
+ $("recordingVideo").removeAttribute("src");
+ $("recordingCard").hidden = true;
+ toast("انحذف التسجيل");
+ }
  /* ===== الكاميرا: جوالك يصير هو البث ===== */
  function updateCamButtons(){
  var on = !!camStream;
@@ -1801,8 +2745,10 @@
  $("bcCamStopBtn").hidden = !on;
  $("broadcast").classList.toggle("cam-on", on);
  $("bcVideo").hidden = !on;
+ if(typeof updateRecordButtons === "function") updateRecordButtons();
  }
  function stopCamera(){
+ stopRecording(false);
  if(camStream){
  camStream.getTracks().forEach(function(track){ track.stop(); });
  camStream = null;
@@ -1823,9 +2769,18 @@
  toast("الكاميرا تحتاج رابطًا آمنًا https عشان تشتغل");
  return Promise.resolve(false);
  }
+ function requestStream(withAudio){
  return navigator.mediaDevices.getUserMedia({
  video: { facingMode: { ideal: camFacing } },
- audio: false
+ audio: withAudio ? { echoCancellation: true, noiseSuppression: true } : false
+ });
+ }
+ return requestStream(true).catch(function(err){
+ /* إذا رفض المايك بس، الكاميرا تشتغل بدون صوت بدل ما توقف كلها */
+ if(err && (err.name === "NotAllowedError" || err.name === "NotFoundError" || err.name === "OverconstrainedError")){
+ return requestStream(false);
+ }
+ throw err;
  }).then(function(stream){
  camStream = stream;
  var video = $("bcVideo");
@@ -1835,6 +2790,8 @@
  var playResult = video.play();
  if(playResult && playResult.catch) playResult.catch(function(){});
  toast(camFacing === "user" ? "اشتغلت الكاميرا الأمامية" : "اشتغلت الكاميرا الخلفية، جوالك هو البث الحين");
+ startRecording(false);
+ updateRecordButtons();
  return true;
  }).catch(function(err){
  camStream = null;
@@ -1877,6 +2834,8 @@
  $("bcGoalA").hidden = !president;
  $("bcGoalB").hidden = !president;
  updateCamButtons();
+ updateMicButtons();
+ updateRecordButtons();
  }
  function openBroadcast(){
  if(!liveMatch(currentLeague())){ toast("ابدأ مباراة مباشرة أول "); return; }
@@ -1898,14 +2857,16 @@
  /* ===== الساعة ===== */
  setInterval(function(){
  var league = currentLeague();
- if(league && league.nextMatch){
- document.querySelectorAll(".scheduleCountdown").forEach(function(el){
- el.textContent = scheduleCountdown(league.nextMatch.at);
+ if(league){
+ document.querySelectorAll("[data-countdown-at]").forEach(function(el){
+ el.textContent = scheduleCountdown(Number(el.getAttribute("data-countdown-at")));
  });
  checkScheduleDue(league);
  }
  updateLivePresence();
  var match = liveMatch(league);
+ commentaryTick(match);
+ updateRecordButtons();
  if(!match) return;
  var text = formatClock(elapsedSeconds(match));
  document.querySelectorAll(".clockText").forEach(function(el){ el.textContent = text; });
@@ -1927,12 +2888,44 @@
  else if("speechSynthesis" in window) window.speechSynthesis.cancel();
  toast(state.soundOn ? "صوت الهدف شغال" : "انكتم صوت الهدف");
  });
+ $("commentaryBtn").addEventListener("click", function(){
+ state.commentaryOn = !state.commentaryOn;
+ saveLocal(); updateCommentaryBtn();
+ if(!state.commentaryOn){
+ if("speechSynthesis" in window) window.speechSynthesis.cancel();
+ if(commentaryClipAudio){ try{ commentaryClipAudio.pause(); }catch(e){} commentaryClipAudio = null; }
+ toast("انكتم التعليق");
+ } else {
+ toast("التعليق شغال");
+ announceCommentary("start", "", "التعليق شغال، معكم معلّق نتائج بدون ظلم.", true);
+ }
+ });
  $("testSoundBtn").addEventListener("click", function(){
- if(!("speechSynthesis" in window)){ toast("متصفحك ما يدعم صوت الهدف"); return; }
- speakGoal(teamNamesOf(currentLeague()).a, true);
+ if(!("speechSynthesis" in window)){ toast("متصفحك ما يدعم الصوت"); return; }
+ var names = teamNamesOf(currentLeague());
+ announceCommentary("goal",
+ "هدف لـ" + names.a + " في الدقيقة الأولى. النتيجة الآن: " + names.a + " واحد، " + names.b + " صفر.",
+ "أهلًا بكم في نتائج بدون ظلم. هَدَف! هدف لـ" + names.a + " في الدقيقة الأولى. النتيجة الآن: " + names.a + " واحد، " + names.b + " صفر.",
+ true);
  });
  updateSoundBtn();
  $("manualAddBtn").addEventListener("click", addManualResult);
+ $("shareLeagueBtn").addEventListener("click", shareLeague);
+ $("resultSearch").addEventListener("input", function(){
+ resultsQuery = $("resultSearch").value; renderResults();
+ });
+ $("resultSort").addEventListener("change", function(){
+ resultsSort = $("resultSort").value; renderResults();
+ });
+ $("resultTeamFilter").addEventListener("change", function(){
+ resultsTeam = $("resultTeamFilter").value; renderResults();
+ });
+ $("h2hTeamA").addEventListener("change", function(){
+ h2hTeamA = $("h2hTeamA").value; renderHeadToHead();
+ });
+ $("h2hTeamB").addEventListener("change", function(){
+ h2hTeamB = $("h2hTeamB").value; renderHeadToHead();
+ });
  document.querySelectorAll(".tab").forEach(function(btn){
  btn.addEventListener("click", function(){ switchTab(btn.getAttribute("data-tab")); });
  });
@@ -1961,7 +2954,18 @@
  openBroadcast();
  if(isPresident(currentLeague())) startCamera();
  });
- window.addEventListener("pagehide", stopCamera);
+ window.addEventListener("pagehide", function(){ stopCamera(); stopMic(); });
+ $("bcMicBtn").addEventListener("click", toggleMic);
+ $("bcRecordBtn").addEventListener("click", function(){
+ if(isRecording()){ stopRecording(true); toast("وقف التسجيل، الفيديو بيجهز بقسم النتائج"); }
+ else {
+ var m = liveMatch(currentLeague());
+ if(m) recordOptOutMatchId = null;
+ startRecording(true);
+ }
+ });
+ $("shareRecordingBtn").addEventListener("click", shareRecording);
+ $("deleteRecordingBtn").addEventListener("click", deleteRecording);
  $("bcGoalA").addEventListener("click", function(){ addGoal("a"); });
  $("bcGoalB").addEventListener("click", function(){ addGoal("b"); });
  document.addEventListener("keydown", function(e){
