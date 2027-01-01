@@ -522,6 +522,7 @@
  <div style="margin-top:7px"><span class="role-badge" id="roleBadge"></span></div>
  </div>
  <button class="btn ghost" id="soundBtn" type="button">صوت الهدف: شغال</button>
+ <button class="btn ghost" id="testSoundBtn" type="button">جرّب الصوت</button>
  <button class="code-chip" id="copyCodeBtn" type="button" title="نسخ الرمز">
  <span>الرمز</span><span class="code" id="leagueCode"></span><span aria-hidden="true"></span>
  </button>
@@ -735,15 +736,48 @@
  toast("ذا للرئيس بس، أنت تشوف النتيجة والبث");
  return false;
  }
- function speakGoal(teamName){
- if(!state.soundOn || !("speechSynthesis" in window)) return;
+ /* اختيار أحسن صوت عربي: سعودي أولًا، ثم الأصوات المحسّنة/الطبيعية، ونبعد عن المضغوطة الرديئة */
+ function pickArabicVoice(){
+ var voices = window.speechSynthesis.getVoices() || [];
+ var best = null, bestScore = -1;
+ for(var i=0;i<voices.length;i++){
+ var v = voices[i], lang = (v.lang || "").replace("_","-"), name = (v.name || "").toLowerCase();
+ if(!/^ar/i.test(lang)) continue;
+ var score = 0;
+ if(/^ar-SA$/i.test(lang)) score += 40;
+ else if(/^ar/i.test(lang)) score += 20;
+ if(/premium|enhanced|neural|natural|محسّن|محسن/.test(name)) score += 30;
+ if(/majed|ماجد/.test(name)) score += 15;
+ if(v.localService) score += 5;
+ if(v.default) score += 2;
+ if(/compact|eloquence|مضغوط/.test(name)) score -= 25;
+ if(score > bestScore){ bestScore = score; best = v; }
+ }
+ return best;
+ }
+ /* تسخين قائمة الأصوات من بدري، لأنها تنحمّل متأخرة ببعض الجوالات */
+ if("speechSynthesis" in window){
+ try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); }; }catch(e){}
+ }
+ function speakParts(parts){
+ var voice = pickArabicVoice();
+ parts.forEach(function(part){
+ var u = new SpeechSynthesisUtterance(part.text);
+ u.lang = voice ? voice.lang : "ar-SA";
+ if(voice) u.voice = voice;
+ u.rate = part.rate; u.pitch = part.pitch; u.volume = 1;
+ window.speechSynthesis.speak(u);
+ });
+ }
+ function speakGoal(teamName, force){
+ if((!state.soundOn && !force) || !("speechSynthesis" in window)) return;
  try{
  window.speechSynthesis.cancel();
- var u = new SpeechSynthesisUtterance("هدف لـ" + teamName);
- u.lang = "ar-SA"; u.rate = 0.95;
- var voices = window.speechSynthesis.getVoices() || [];
- for(var i=0;i<voices.length;i++){ if(/^ar/i.test(voices[i].lang)){ u.voice = voices[i]; break; } }
- window.speechSynthesis.speak(u);
+ /* نبرة معلّق: صرخة هدف قصيرة عالية، بعدها اسم الفريق أوضح وأهدى شوي */
+ speakParts([
+ { text: "هَدَف!", rate: 1.02, pitch: 1.35 },
+ { text: "هدف لـ" + teamName + "!", rate: 0.97, pitch: 1.12 }
+ ]);
  }catch(e){}
  }
  function updateSoundBtn(){
@@ -1889,9 +1923,13 @@
  $("soundBtn").addEventListener("click", function(){
  state.soundOn = !state.soundOn;
  saveLocal(); updateSoundBtn();
- if(state.soundOn && "speechSynthesis" in window){ try{ var u=new SpeechSynthesisUtterance("صوت الهدف شغال"); u.lang="ar-SA"; window.speechSynthesis.speak(u); }catch(e){} }
+ if(state.soundOn) speakGoal(teamNamesOf(currentLeague()).a);
  else if("speechSynthesis" in window) window.speechSynthesis.cancel();
  toast(state.soundOn ? "صوت الهدف شغال" : "انكتم صوت الهدف");
+ });
+ $("testSoundBtn").addEventListener("click", function(){
+ if(!("speechSynthesis" in window)){ toast("متصفحك ما يدعم صوت الهدف"); return; }
+ speakGoal(teamNamesOf(currentLeague()).a, true);
  });
  updateSoundBtn();
  $("manualAddBtn").addEventListener("click", addManualResult);
