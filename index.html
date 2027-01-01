@@ -317,6 +317,19 @@
  }
  tbody tr:first-child .rank{background:var(--yellow);color:#14240d}
 
+ .role-badge{display:inline-flex;padding:6px 13px;border-radius:999px;font-weight:900;font-size:14px;background:rgba(255,210,31,.14);border:1px solid rgba(255,210,31,.55);color:#ffeeb0}
+ .role-badge.viewer{background:rgba(255,255,255,.08);border-color:var(--line);color:var(--muted)}
+ select{width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:var(--text);font-size:16px;font-weight:800}
+ input[type="datetime-local"]{width:100%;min-height:54px;padding:12px 15px;border-radius:16px;border:1.5px solid rgba(255,255,255,.18);background:rgba(0,0,0,.30);color:var(--text);font-size:17px;color-scheme:dark}
+ .player-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
+ .player-item:last-child{border-bottom:0}
+ .player-name{font-weight:900;font-size:18px;overflow-wrap:anywhere}
+ .player-team{color:var(--muted-2);font-size:14px;margin-top:2px}
+ .player-item select{width:150px}
+ .schedule-box{text-align:center;padding:18px 14px;border-radius:20px;background:rgba(255,210,31,.09);border:1.5px dashed rgba(255,210,31,.55);line-height:1.9}
+ .schedule-box .when{font-size:clamp(20px,5.5vw,27px);font-weight:900}
+ .schedule-box .count{color:var(--yellow);font-weight:900}
+ .viewer-note{margin-top:14px;text-align:center;color:var(--muted);line-height:1.9}
  footer{
  margin-top:34px;padding:20px 12px 6px;text-align:center;color:var(--muted);
  border-top:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:700;line-height:1.9;
@@ -450,12 +463,17 @@
  <p class="sub">سمِّ دوريك، وبيطلع لك رمز دخول من 6 خانات تعطيه أخوياك.</p>
  <label for="createName">اسم الدوري</label>
  <input type="text" id="createName" placeholder="مثال: دوري الحارة" maxlength="40" autocomplete="off">
+ <label for="createPresidentName">اسمك يا الرئيس</label>
+ <input type="text" id="createPresidentName" placeholder="مثال: أبو عبود" maxlength="30" autocomplete="off">
+ <p class="sub" style="margin-top:10px">أنت الرئيس: جوالك بس اللي يفتح الكاميرا ويحط الموعد ويبدأ البث ويسجّل الأهداف.</p>
  <button class="btn" id="createBtn" type="button">إنشاء الدوري وطلّع الرمز</button>
  </div>
 
  <div class="card">
  <h2> دخول دوري</h2>
  <p class="sub">عندك رمز من خويك؟ حطّه هنا وادخل الدوري على طول.</p>
+ <label for="joinName">اسمك كلاعب</label>
+ <input type="text" id="joinName" placeholder="اكتب اسمك عشان تنحسب بالتشكيلة" maxlength="30" autocomplete="off">
  <label for="joinCode">رمز الدوري</label>
  <input type="text" id="joinCode" class="code-input" placeholder="ABC123" maxlength="8" autocomplete="off" autocapitalize="characters">
  <button class="btn blue" id="joinBtn" type="button">دخول الدوري</button>
@@ -463,9 +481,8 @@
  </div>
 
  <div class="note">
- <b>تنبيه الأمان:</b> الدوريات والنتائج تتزامن بين الجوالات عبر Firebase، و<b>الرمز هو مفتاح الدخول والتعديل</b>:
- اللي معه الرمز يقدر يدخل الدوري ويغيّر النتائج، فلا تعطيه إلا أخوياك اللي تثق فيهم، ولا تنشره علنًا.
- ما فيه حسابات ولا كلمات سر هنا، فذا أمان على قد موقع عام بالرمز، مو أمان مطلق.
+ <b>تنبيه الأمان:</b> الرئيس بس يقدر من جواله يفتح الكاميرا ويحط الموعد ويبدأ البث ويسجّل الأهداف ويوزّع اللاعبين، والباقين يشوفون بس.
+ ذا تحكم بالواجهة ورمز الدوري وجهاز الرئيس، ومو حماية مطلقة لأن قواعد Firebase عامة؛ فلا تعطي الرمز إلا أخوياك اللي تثق فيهم، ولا تنشره علنًا.
  </div>
 
  <h2 class="section-title">دورياتي</h2>
@@ -478,8 +495,10 @@
  <button class="btn ghost" id="backBtn" type="button">→ رجوع</button>
  <div class="titles">
  <div class="league-name" id="leagueName"></div>
- <div class="league-sub">الرمز مفتاح الدخول والتعديل، لا تعطيه إلا أخوياك</div>
+ <div class="league-sub" id="leagueSub">الرمز مفتاح الدخول، لا تعطيه إلا أخوياك</div>
+ <div style="margin-top:7px"><span class="role-badge" id="roleBadge"></span></div>
  </div>
+ <button class="btn ghost" id="soundBtn" type="button">صوت الهدف: شغال</button>
  <button class="code-chip" id="copyCodeBtn" type="button" title="نسخ الرمز">
  <span>الرمز</span><span class="code" id="leagueCode"></span><span aria-hidden="true"></span>
  </button>
@@ -499,7 +518,7 @@
 
  <!-- النتائج -->
  <div id="panel-results" hidden>
- <div class="card" style="margin-bottom:16px">
+ <div class="card" id="manualCard" style="margin-bottom:16px">
  <h2> إضافة نتيجة جاهزة</h2>
  <p class="sub">لعبتوا مباراة بدون ما تسجّلونها مباشرة؟ حط نتيجتها هنا وتنحسب بالترتيب.</p>
  <div class="manual-grid">
@@ -587,6 +606,11 @@
  "use strict";
  var STORAGE_KEY = "nataej-bedoun-zulm-v1";
  var state = load();
+ if(!state.deviceId){ state.deviceId = uid() + uid(); }
+ if(state.soundOn == null) state.soundOn = true;
+ if(!state.seenLiveAlerts) state.seenLiveAlerts = {};
+ if(!state.seenScheduleAlerts) state.seenScheduleAlerts = {};
+ saveLocal();
  var currentCode = null;
  var flashTimer = null;
  var toastTimer = null;
@@ -665,6 +689,44 @@
  return null;
  }
  function currentLeague(){ return currentCode ? findLeague(currentCode) : null; }
+ function isPresident(league){ return !!(league && league.presidentId && league.presidentId === state.deviceId); }
+ function hasPresident(league){ return !!(league && league.presidentId); }
+ function myPlayer(league){
+ if(!league || !Array.isArray(league.players)) return null;
+ for(var i=0;i<league.players.length;i++) if(league.players[i].id === state.deviceId) return league.players[i];
+ return null;
+ }
+ function assignedNames(league, team){
+ return (league && Array.isArray(league.players) ? league.players : [])
+ .filter(function(pl){ return pl.team === team; }).map(function(pl){ return pl.name; }).slice(0,15);
+ }
+ function teamNamesOf(league){
+ var live = liveMatch(league);
+ if(live) return { a: live.teamA, b: live.teamB };
+ if(league && league.nextMatch) return { a: league.nextMatch.teamA, b: league.nextMatch.teamB };
+ return { a: "الفريق الأول", b: "الفريق الثاني" };
+ }
+ function guardPresident(){
+ var league = currentLeague();
+ if(isPresident(league)) return true;
+ toast("ذا للرئيس بس، أنت تشوف النتيجة والبث");
+ return false;
+ }
+ function speakGoal(teamName){
+ if(!state.soundOn || !("speechSynthesis" in window)) return;
+ try{
+ window.speechSynthesis.cancel();
+ var u = new SpeechSynthesisUtterance("هدف لـ" + teamName);
+ u.lang = "ar-SA"; u.rate = 0.95;
+ var voices = window.speechSynthesis.getVoices() || [];
+ for(var i=0;i<voices.length;i++){ if(/^ar/i.test(voices[i].lang)){ u.voice = voices[i]; break; } }
+ window.speechSynthesis.speak(u);
+ }catch(e){}
+ }
+ function updateSoundBtn(){
+ var b = $("soundBtn");
+ if(b) b.textContent = state.soundOn ? "صوت الهدف: شغال" : "صوت الهدف: مكتوم";
+ }
  function liveMatch(league){
  if(!league) return null;
  for(var i = 0; i < league.matches.length; i++){
@@ -761,10 +823,24 @@
  seenLive = true;
  }
  });
+ var players = toArray(data.players).filter(function(x){ return x && typeof x === "object" && x.id && x.name; }).map(function(x){
+ return { id: String(x.id), name: String(x.name).slice(0,30),
+ team: x.team === "a" || x.team === "b" ? x.team : "",
+ joinedAt: Number(x.joinedAt) || Date.now() };
+ }).slice(0,60);
+ var nextMatch = null;
+ if(data.nextMatch && typeof data.nextMatch === "object" && data.nextMatch.teamA && data.nextMatch.teamB && data.nextMatch.at){
+ nextMatch = { teamA: String(data.nextMatch.teamA).slice(0,30), teamB: String(data.nextMatch.teamB).slice(0,30),
+ at: Number(data.nextMatch.at) || 0 };
+ }
  return {
  code: code,
  name: String(data.name || ("دوري " + code)).slice(0,40),
  createdAt: Number(data.createdAt) || Date.now(),
+ presidentId: data.presidentId ? String(data.presidentId) : "",
+ presidentName: String(data.presidentName || "").slice(0,30),
+ players: players,
+ nextMatch: nextMatch,
  joinedRemote: true,
  matches: matches
  };
@@ -772,8 +848,12 @@
  function serializeLeague(league){
  var matches = {};
  (league.matches || []).forEach(function(m){ matches[m.id] = m; });
+ var players = {};
+ (league.players || []).forEach(function(pl){ players[pl.id] = pl; });
  return JSON.stringify({
- name: league.name, createdAt: league.createdAt || Date.now(), matches: matches
+ name: league.name, createdAt: league.createdAt || Date.now(), matches: matches,
+ presidentId: league.presidentId || "", presidentName: league.presidentName || "",
+ players: players, nextMatch: league.nextMatch || null
  });
  }
  function fetchRemoteLeague(code){
@@ -832,8 +912,10 @@
  schedulePush(code);
  return;
  }
- var prevLiveIds = {};
- if(local) local.matches.forEach(function(m){ if(m.status === "live") prevLiveIds[m.id] = true; });
+ var prevLiveIds = {}, prevScores = {};
+ if(local) local.matches.forEach(function(m){
+ if(m.status === "live"){ prevLiveIds[m.id] = true; prevScores[m.id] = { a: m.scoreA, b: m.scoreB, teamA: m.teamA, teamB: m.teamB }; }
+ });
  syncSyncedJson[code] = remoteJson;
  if(local && serializeLeague(local) === remoteJson){
  local.joinedRemote = true;
@@ -847,12 +929,19 @@
  state.leagues.push(remote);
  }
  saveLocal();
- if(!isInitial){
- var live = liveMatch(remote);
- if(live && !prevLiveIds[live.id] && !localStartedIds[live.id]){
- notifyMatchStarted(remote, live.teamA, live.teamB, false);
+ var liveNow = liveMatch(remote);
+ if(liveNow && prevScores[liveNow.id]){
+ if(liveNow.scoreA > prevScores[liveNow.id].a){ flashGoal("هدف! " + liveNow.teamA); speakGoal(liveNow.teamA); }
+ else if(liveNow.scoreB > prevScores[liveNow.id].b){ flashGoal("هدف! " + liveNow.teamB); speakGoal(liveNow.teamB); }
+ }
+ if(liveNow && !localStartedIds[liveNow.id] && !state.seenLiveAlerts[liveNow.id]){
+ /* يجيه الإشعار أول ما يدخل الموقع لو البث بدأ وهو برا */
+ if(!isInitial || currentCode === code || !currentCode){
+ state.seenLiveAlerts[liveNow.id] = true; saveLocal();
+ notifyMatchStarted(remote, liveNow.teamA, liveNow.teamB, false);
  }
  }
+ checkScheduleDue(remote);
  setSyncStatus("ok", "المزامنة شغالة، النتائج توصل أخوياك مباشرة");
  if(currentCode === code) renderLeague();
  else if(!currentCode) renderHome();
@@ -922,6 +1011,30 @@
  setSyncStatus("warn", "ما فيه نت الحين، الموقع يشتغل بجهازك وبيزامن أول ما يرجع");
  });
 
+ function formatSchedule(at){
+ try{
+ return new Date(at).toLocaleString("ar-SA", { weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit" });
+ }catch(e){ return new Date(at).toLocaleString(); }
+ }
+ function scheduleCountdown(at){
+ var diff = at - now();
+ if(diff <= 0) return "جاء الموعد، ننتظر الرئيس يبدأ البث";
+ var mins = Math.round(diff / 60000);
+ if(mins < 60) return "بعد " + mins + " دقيقة تقريبًا";
+ var hours = Math.floor(mins / 60), rest = mins % 60;
+ if(hours < 24) return "بعد " + hours + " ساعة" + (rest ? " و" + rest + " دقيقة" : "") + " تقريبًا";
+ return "بعد " + Math.floor(hours / 24) + " يوم تقريبًا";
+ }
+ function checkScheduleDue(league){
+ if(!league || !league.nextMatch || liveMatch(league)) return;
+ var key = league.code + ":" + league.nextMatch.at;
+ if(league.nextMatch.at <= now() && !state.seenScheduleAlerts[key]){
+ state.seenScheduleAlerts[key] = true; saveLocal();
+ toast("جاء موعد مباراة " + league.nextMatch.teamA + " - " + league.nextMatch.teamB + "، ننتظر الرئيس يبدأ البث");
+ if(navigator.vibrate) navigator.vibrate([80,60,80]);
+ }
+ }
+
  /* ===== البداية ===== */
  function renderHome(){
  var box = $("myLeagues");
@@ -934,7 +1047,8 @@
  var finished = league.matches.filter(function(m){ return m.status === "finished"; }).length;
  var live = liveMatch(league);
  var meta = 'الرمز <span class="code">' + esc(league.code) + '</span> · ' +
- finished + ' مباراة منتهية' + (live ? ' · <span style="color:#ff8f97;font-weight:900">فيه مباراة مباشرة </span>' : '');
+ finished + ' مباراة منتهية' + (live ? ' · <span style="color:#ff8f97;font-weight:900">فيه مباراة مباشرة </span>' : '') +
+ (isPresident(league) ? ' · أنت الرئيس' : (league.presidentName ? ' · الرئيس ' + esc(league.presidentName) : ''));
  return '<div class="league-item">' +
  '<div class="league-badge" aria-hidden="true"></div>' +
  '<div class="info"><div class="name">' + esc(league.name) + '</div><div class="meta">' + meta + '</div></div>' +
@@ -960,7 +1074,9 @@
 
  function createLeague(){
  var name = $("createName").value.trim();
+ var presidentName = $("createPresidentName").value.trim();
  if(!name){ toast("اكتب اسم الدوري أول "); $("createName").focus(); return; }
+ if(!presidentName){ toast("اكتب اسمك يا الرئيس "); $("createPresidentName").focus(); return; }
  var btn = $("createBtn");
  btn.disabled = true;
  function attempt(tries){
@@ -972,25 +1088,30 @@
  }
  attempt(0).then(function(code){
  btn.disabled = false;
- var league = { code: code, name: name, createdAt: Date.now(), matches: [] };
+ var league = { code: code, name: name, createdAt: Date.now(), matches: [],
+ presidentId: state.deviceId, presidentName: presidentName,
+ players: [{ id: state.deviceId, name: presidentName, team: "a", joinedAt: Date.now() }],
+ nextMatch: null };
  state.leagues.push(league);
  save();
  subscribeLeague(code);
- $("createName").value = "";
+ $("createName").value = ""; $("createPresidentName").value = "";
  openLeague(code);
- toast("انشأ دوريك! رمزك " + code + " عطه أخوياك بس، هو مفتاح الدخول والتعديل");
+ toast("انشأ دوريك يا الرئيس! رمزك " + code + " عطه أخوياك بس");
  });
  }
 
  function joinLeague(){
  var code = normalizeCode($("joinCode").value);
+ var playerName = $("joinName").value.trim();
+ if(!playerName){ toast("اكتب اسمك كلاعب أول "); $("joinName").focus(); return; }
  if(code.length < 4){ toast("حط رمز الدوري صح، 6 خانات "); $("joinCode").focus(); return; }
  var btn = $("joinBtn");
  btn.disabled = true;
  fetchRemoteLeague(code).then(function(data){
  btn.disabled = false;
  if(data == null){
- if(findLeague(code)){ openLeague(code); return; }
+ if(findLeague(code)){ registerMe(findLeague(code), playerName); openLeague(code); return; }
  toast("ما لقيت دوريًا بهالرمز، تأكد منه وعطاك إياه خويك صح");
  return;
  }
@@ -1001,12 +1122,14 @@
  syncSyncedJson[code] = serializeLeague(remote);
  saveLocal();
  subscribeLeague(code);
+ registerMe(remote, playerName);
  $("joinCode").value = "";
  openLeague(code);
  toast("دخلت دوري «" + remote.name + "»، النتائج تتزامن مع أخوياك مباشرة");
  }).catch(function(){
  btn.disabled = false;
  if(findLeague(code)){
+ registerMe(findLeague(code), playerName);
  openLeague(code);
  toast("ما فيه اتصال بالمزامنة، دخلت نسختك المحلية");
  } else {
@@ -1017,6 +1140,135 @@
  }
 
  /* ===== داخل الدوري ===== */
+ function registerMe(league, name){
+ if(!league || !name) return;
+ league.players = Array.isArray(league.players) ? league.players : [];
+ var me = myPlayer(league);
+ if(me){ me.name = name; }
+ else league.players.push({ id: state.deviceId, name: name, team: "", joinedAt: Date.now() });
+ if(isPresident(league)) league.presidentName = name;
+ save();
+ }
+ function claimPresident(){
+ var league = currentLeague();
+ if(!league || hasPresident(league)) return;
+ var nameInput = $("registerName");
+ var name = nameInput ? nameInput.value.trim() : "";
+ if(!name){ toast("اكتب اسمك أول يا الرئيس"); if(nameInput) nameInput.focus(); return; }
+ league.presidentId = state.deviceId;
+ league.presidentName = name;
+ registerMe(league, name);
+ renderLeague();
+ toast("صرت رئيس الدوري، جوالك بس اللي يتحكم بالبث والأهداف");
+ }
+ function saveSchedule(){
+ if(!guardPresident()) return;
+ var league = currentLeague();
+ var a = $("schedTeamA").value.trim(), b = $("schedTeamB").value.trim();
+ var val = $("schedAt").value;
+ if(!a || !b){ toast("حط اسم الفريقين للموعد"); return; }
+ if(a === b){ toast("الفريقين نفس الاسم؟ غيّر واحد منهم"); return; }
+ if(!val){ toast("حط تاريخ ووقت المباراة"); return; }
+ var at = new Date(val).getTime();
+ if(!at){ toast("الموعد مو واضح، جرّب مرة ثانية"); return; }
+ league.nextMatch = { teamA: a, teamB: b, at: at };
+ save(); renderLeague();
+ toast("انحط موعد المباراة، بيطلع عند الكل");
+ }
+ function clearSchedule(){
+ if(!guardPresident()) return;
+ var league = currentLeague();
+ league.nextMatch = null;
+ save(); renderLeague(); toast("انشال موعد المباراة");
+ }
+ function distributePlayer(playerId, team){
+ if(!guardPresident()) { renderLeague(); return; }
+ var league = currentLeague();
+ var pl = (league.players || []).filter(function(x){ return x.id === playerId; })[0];
+ if(!pl) return;
+ pl.team = team;
+ var match = liveMatch(league);
+ if(match){
+ match.lineupA = assignedNames(league, "a");
+ match.lineupB = assignedNames(league, "b");
+ }
+ save(); renderLeague();
+ }
+ function playersCardHtml(league){
+ var names = teamNamesOf(league);
+ var president = isPresident(league);
+ var players = (league.players || []).slice().sort(function(x,y){ return (x.joinedAt||0)-(y.joinedAt||0); });
+ var rows = players.length ? players.map(function(pl){
+ var teamText = pl.team === "a" ? names.a : pl.team === "b" ? names.b : "ما توزّع للحين";
+ var control = president
+ ? '<select data-distribute="' + esc(pl.id) + '" aria-label="فريق ' + esc(pl.name) + '">' +
+ '<option value=""' + (pl.team === "" ? " selected" : "") + '>بدون فريق</option>' +
+ '<option value="a"' + (pl.team === "a" ? " selected" : "") + '>' + esc(names.a) + '</option>' +
+ '<option value="b"' + (pl.team === "b" ? " selected" : "") + '>' + esc(names.b) + '</option></select>'
+ : '<span class="role-badge viewer">' + esc(teamText) + '</span>';
+ return '<div class="player-item"><div><div class="player-name">' + esc(pl.name) +
+ (pl.id === league.presidentId ? ' <span class="role-badge">الرئيس</span>' : '') +
+ (pl.id === state.deviceId ? ' <span class="role-badge viewer">أنت</span>' : '') +
+ '</div><div class="player-team">' + esc(teamText) + '</div></div>' + control + '</div>';
+ }).join("") : '<div class="empty">ما دخل لاعبين للحين، عط أخوياك الرمز ويدخلون بأسمائهم.</div>';
+ var register = "";
+ if(!myPlayer(league)){
+ register = '<label for="registerName">اسمك كلاعب</label>' +
+ '<input type="text" id="registerName" placeholder="اكتب اسمك عشان تنحسب بالتشكيلة" maxlength="30" autocomplete="off">' +
+ '<button class="btn blue" id="registerBtn" type="button">سجّلني كلاعب</button>' +
+ (!hasPresident(league) ? '<button class="btn" id="claimPresidentBtn" type="button">أنا الرئيس، سجّلني رئيس الدوري</button>' : '');
+ }
+ return '<div class="card" style="margin-top:16px"><h2>اللاعبين والتشكيلة</h2>' +
+ '<p class="sub">' + (president
+ ? 'وزّع كل لاعب على أي فريق تبي، والتشكيلة تطلع من ذا التوزيع بالبث.'
+ : 'الرئيس يوزّع اللاعبين على الفريقين، والتشكيلة تطلع من ذا التوزيع.') + '</p>' +
+ rows + register + '</div>';
+ }
+ function bindPlayersCard(){
+ document.querySelectorAll("[data-distribute]").forEach(function(sel){
+ sel.addEventListener("change", function(){ distributePlayer(sel.getAttribute("data-distribute"), sel.value); });
+ });
+ var rb = $("registerBtn");
+ if(rb) rb.addEventListener("click", function(){
+ var name = $("registerName").value.trim();
+ if(!name){ toast("اكتب اسمك كلاعب أول"); $("registerName").focus(); return; }
+ registerMe(currentLeague(), name); renderLeague();
+ toast("انحسبت كلاعب، الرئيس بيوزّعك على فريق");
+ });
+ var cb = $("claimPresidentBtn");
+ if(cb) cb.addEventListener("click", claimPresident);
+ }
+ function scheduleCardHtml(league){
+ var president = isPresident(league);
+ var next = league.nextMatch;
+ var html = '<div class="card" style="margin-bottom:16px"><h2>موعد المباراة الجاية</h2>';
+ if(next){
+ html += '<div class="schedule-box"><div class="when">' + esc(next.teamA) + ' - ' + esc(next.teamB) + '</div>' +
+ '<div>' + esc(formatSchedule(next.at)) + '</div>' +
+ '<div class="count scheduleCountdown">' + esc(scheduleCountdown(next.at)) + '</div></div>';
+ } else {
+ html += '<p class="sub">' + (president ? 'حط موعد المباراة الجاية وبيطلع عند الكل.' : 'الرئيس ما حط موعد مباراة للحين.') + '</p>';
+ }
+ if(president && !liveMatch(league)){
+ var dtVal = "";
+ if(next){
+ var d = new Date(next.at), pad = function(n){ return (n<10?"0":"")+n; };
+ dtVal = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+ }
+ html += '<div class="start-teams">' +
+ '<div><label for="schedTeamA">الفريق الأول</label><input type="text" id="schedTeamA" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamA : "") + '"></div>' +
+ '<div><label for="schedTeamB">الفريق الثاني</label><input type="text" id="schedTeamB" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamB : "") + '"></div></div>' +
+ '<label for="schedAt">تاريخ ووقت المباراة</label>' +
+ '<input type="datetime-local" id="schedAt" value="' + dtVal + '">' +
+ '<button class="btn" id="saveScheduleBtn" type="button">' + (next ? "حدّث الموعد" : "حط الموعد") + '</button>' +
+ (next ? '<button class="btn ghost danger" id="clearScheduleBtn" type="button" style="width:100%;margin-top:10px">شل الموعد</button>' : '');
+ }
+ return html + '</div>';
+ }
+ function bindScheduleCard(){
+ var sb = $("saveScheduleBtn"); if(sb) sb.addEventListener("click", saveSchedule);
+ var cb = $("clearScheduleBtn"); if(cb) cb.addEventListener("click", clearSchedule);
+ }
  function openLeague(code){
  if(!findLeague(code)) return;
  currentCode = code;
@@ -1026,6 +1278,12 @@
  leagueView.hidden = false;
  switchTab("live");
  renderLeague();
+ var league = findLeague(code), live = liveMatch(league);
+ if(live && !isPresident(league) && !state.seenLiveAlerts[live.id]){
+ state.seenLiveAlerts[live.id] = true; saveLocal();
+ notifyMatchStarted(league, live.teamA, live.teamB, false);
+ }
+ checkScheduleDue(league);
  window.scrollTo({ top: 0, behavior: "smooth" });
  }
  function goHome(){
@@ -1049,11 +1307,20 @@
  var league = currentLeague();
  if(!league){ goHome(); return; }
  /* تحديث جاي من خويك ما يمسح اللي تكتبه الحين */
- var keepIds = ["teamA","teamB","lineupA","lineupB","scorerName","editLineupA","editLineupB","manualA","manualB","manualScoreA","manualScoreB"];
+ var keepIds = ["teamA","teamB","scorerName","manualA","manualB","manualScoreA","manualScoreB","schedTeamA","schedTeamB","schedAt","registerName"];
  var keep = {};
  keepIds.forEach(function(id){ var el = $(id); if(el) keep[id] = el.value; });
  $("leagueName").textContent = league.name;
  $("leagueCode").textContent = league.code;
+ var president = isPresident(league);
+ var badge = $("roleBadge");
+ badge.textContent = president ? "أنت الرئيس" : (league.presidentName ? "الرئيس: " + league.presidentName + " · أنت تشوف بس" : "تشوف بس");
+ badge.classList.toggle("viewer", !president);
+ $("leagueSub").textContent = president
+ ? "جوالك هو الرئيس: الكاميرا والموعد والبث والأهداف عندك بس"
+ : "الرئيس بس يفتح الكاميرا ويسجّل الأهداف، وأنت تشوف النتيجة والبث";
+ $("manualCard").hidden = !president;
+ updateSoundBtn();
  renderLive();
  renderResults();
  renderStandings();
@@ -1071,26 +1338,26 @@
  var match = liveMatch(league);
 
  if(!match){
- area.innerHTML =
- '<div class="card">' +
- '<h2> مباراة مباشرة جديدة</h2>' +
- '<p class="sub">حط اسم الفريقين وابدأ، وكل ما جابوا هدف اضغط زر «هدف!» ويزيد العداد على طول.</p>' +
+ var president = isPresident(league);
+ var next = league.nextMatch;
+ var startCard = president
+ ? '<div class="card"><h2>مباراة مباشرة جديدة</h2>' +
+ '<p class="sub">أنت الرئيس: حط اسم الفريقين وابدأ البث، وكل ما جابوا هدف اضغط زر «هدف!» ويزيد العداد على طول عند الكل.</p>' +
  '<div class="start-teams">' +
- '<div><label for="teamA"> الفريق الأول</label>' +
- '<input type="text" id="teamA" placeholder="مثال: فريق أبو عبود" maxlength="30" autocomplete="off"></div>' +
- '<div><label for="teamB"> الفريق الثاني</label>' +
- '<input type="text" id="teamB" placeholder="مثال: فريق فهاد" maxlength="30" autocomplete="off"></div>' +
+ '<div><label for="teamA">الفريق الأول</label>' +
+ '<input type="text" id="teamA" placeholder="مثال: فريق أبو عبود" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamA : "") + '"></div>' +
+ '<div><label for="teamB">الفريق الثاني</label>' +
+ '<input type="text" id="teamB" placeholder="مثال: فريق فهاد" maxlength="30" autocomplete="off" value="' + esc(next ? next.teamB : "") + '"></div>' +
  '</div>' +
- '<div class="lineup-grid">' +
- '<div><label for="lineupA">تشكيلة الفريق الأول (اختياري)</label>' +
- '<textarea id="lineupA" placeholder="كل لاعب بسطر، أو بينهم فاصلة" maxlength="500"></textarea></div>' +
- '<div><label for="lineupB">تشكيلة الفريق الثاني (اختياري)</label>' +
- '<textarea id="lineupB" placeholder="كل لاعب بسطر، أو بينهم فاصلة" maxlength="500"></textarea></div>' +
- '</div>' +
- '<button class="btn" id="startMatchBtn" type="button">▶ ابدأ المباراة مباشرة</button>' +
- notifHintHtml() +
- '</div>';
- $("startMatchBtn").addEventListener("click", startMatch);
+ '<div class="note">التشكيلة تطلع من توزيعك للاعبين تحت، وزّعهم قبل ما تبدأ أو وقت اللعب.</div>' +
+ '<button class="btn" id="startMatchBtn" type="button">ابدأ البث والمباراة مباشرة</button>' +
+ notifHintHtml() + '</div>'
+ : '<div class="card"><h2>ننتظر الرئيس يبدأ البث</h2>' +
+ '<p class="sub">الرئيس' + (league.presidentName ? ' ' + esc(league.presidentName) : '') + ' هو اللي يفتح الكاميرا ويبدأ المباراة ويسجّل الأهداف. أول ما يبدأ بيجيك إشعار «بدأ البث» وبتشوف النتيجة هنا مباشرة.</p>' +
+ notifHintHtml() + '</div>';
+ area.innerHTML = scheduleCardHtml(league) + startCard + playersCardHtml(league);
+ bindScheduleCard(); bindPlayersCard();
+ if(president) $("startMatchBtn").addEventListener("click", startMatch);
  var notifBtn = $("enableNotifBtn");
  if(notifBtn) notifBtn.addEventListener("click", function(){
  requestNotifPermission().then(function(){ renderLeague(); });
@@ -1126,9 +1393,9 @@
  lineupsHtml(match) +
  '</div>' +
 
- '<label for="scorerName">مين سجّل؟ (اختياري، اكتبه قبل ما تضغط زر الهدف)</label>' +
+ (isPresident(league)
+ ? '<label for="scorerName">مين سجّل؟ (اختياري، اكتبه قبل ما تضغط زر الهدف)</label>' +
  '<input type="text" id="scorerName" placeholder="اسم الهداف" maxlength="30" autocomplete="off">' +
-
  '<div class="goal-row">' +
  '<button class="goal-btn a" id="goalA" type="button">هدف!<small>' + esc(match.teamA) + '</small></button>' +
  '<button class="goal-btn b" id="goalB" type="button">هدف!<small>' + esc(match.teamB) + '</small></button>' +
@@ -1136,32 +1403,24 @@
  '<div class="undo-row">' +
  '<button class="btn ghost" id="undoA" type="button">↩ تراجع عن هدف</button>' +
  '<button class="btn ghost" id="undoB" type="button">↩ تراجع عن هدف</button>' +
- '</div>' +
+ '</div>'
+ : '<div class="viewer-note">أنت تشوف بس، الرئيس يسجّل الأهداف من جواله. إذا جاء هدف بيطلع صوته هنا.</div>') +
 
  '<div class="controls">' +
- '<button class="btn ghost broadcast" id="broadcastBtn" type="button"> وضع البث — شاشة نتيجة كبيرة</button>' +
- '<button class="btn ghost broadcast" id="cameraBtn" type="button">فتح الكاميرا — يصير هو البث</button>' +
- '<button class="btn ghost" id="pauseBtn" type="button">' + (match.running ? "⏸ وقّف الوقت" : "▶ كمّل الوقت") + '</button>' +
+ '<button class="btn ghost broadcast" id="broadcastBtn" type="button">وضع البث — شاشة نتيجة كبيرة</button>' +
+ (isPresident(league) ? '<button class="btn ghost broadcast" id="cameraBtn" type="button">فتح الكاميرا — يصير هو البث</button>' : '') +
+ (isPresident(league)
+ ? '<button class="btn ghost" id="pauseBtn" type="button">' + (match.running ? "⏸ وقّف الوقت" : "▶ كمّل الوقت") + '</button>' +
  '<button class="btn ghost" id="periodBtn" type="button">' + (match.period === 1 ? "الشوط الثاني" : "الشوط الأول") + '</button>' +
  '<button class="btn ghost" id="resetClockBtn" type="button">⏱ صفّر الوقت</button>' +
- '<button class="btn ghost" id="endMatchBtn" type="button" style="flex:1 1 55%;background:linear-gradient(180deg,#3ee08a,#1db954);color:#06240f;border:0;font-weight:900"> إنهاء المباراة وحفظ النتيجة</button>' +
- '<button class="btn ghost danger" id="cancelMatchBtn" type="button" style="flex:1 1 30%">إلغاء</button>' +
+ '<button class="btn ghost" id="endMatchBtn" type="button" style="flex:1 1 55%;background:linear-gradient(180deg,#3ee08a,#1db954);color:#06240f;border:0;font-weight:900">إنهاء المباراة وحفظ النتيجة</button>' +
+ '<button class="btn ghost danger" id="cancelMatchBtn" type="button" style="flex:1 1 30%">إلغاء</button>'
+ : '') +
  '</div>' +
+ playersCardHtml(league);
 
- '<div class="card" style="margin-top:16px">' +
- '<h2>تشكيلة اللي بيشاركون</h2>' +
- '<p class="sub">اكتب أسماء لاعبين كل فريق، كل لاعب بسطر أو بينهم فاصلة. تطلع بالبث وتنحفظ مع النتيجة.</p>' +
- '<div class="lineup-grid">' +
- '<div><label for="editLineupA">تشكيلة ' + esc(match.teamA) + '</label>' +
- '<textarea id="editLineupA" placeholder="كل لاعب بسطر" maxlength="500">' +
- esc(lineupOf(match, "a").join("\n")) + '</textarea></div>' +
- '<div><label for="editLineupB">تشكيلة ' + esc(match.teamB) + '</label>' +
- '<textarea id="editLineupB" placeholder="كل لاعب بسطر" maxlength="500">' +
- esc(lineupOf(match, "b").join("\n")) + '</textarea></div>' +
- '</div>' +
- '<button class="btn" id="saveLineupBtn" type="button">حفظ التشكيلة</button>' +
- '</div>';
-
+ bindPlayersCard();
+ if(isPresident(league)){
  $("goalA").addEventListener("click", function(){ addGoal("a"); });
  $("goalB").addEventListener("click", function(){ addGoal("b"); });
  $("undoA").addEventListener("click", function(){ undoGoal("a"); });
@@ -1171,24 +1430,16 @@
  $("resetClockBtn").addEventListener("click", resetClock);
  $("endMatchBtn").addEventListener("click", endMatch);
  $("cancelMatchBtn").addEventListener("click", cancelMatch);
- $("broadcastBtn").addEventListener("click", openBroadcast);
  $("cameraBtn").addEventListener("click", function(){
  openBroadcast();
  startCamera();
  });
- $("saveLineupBtn").addEventListener("click", saveLineup);
  }
-
- function saveLineup(){
- var match = liveMatch(currentLeague());
- if(!match) return;
- match.lineupA = parseLineup($("editLineupA").value);
- match.lineupB = parseLineup($("editLineupB").value);
- save(); renderLeague();
- toast("انحفظت التشكيلة، بتطلع بالبث ومع النتيجة");
+ $("broadcastBtn").addEventListener("click", openBroadcast);
  }
 
  function startMatch(){
+ if(!guardPresident()) return;
  var league = currentLeague();
  if(!league) return;
  var a = $("teamA").value.trim(), b = $("teamB").value.trim();
@@ -1198,16 +1449,19 @@
  localStartedIds[newId] = true;
  league.matches.push({
  id: newId, teamA: a, teamB: b, scoreA: 0, scoreB: 0,
- lineupA: parseLineup($("lineupA") ? $("lineupA").value : ""),
- lineupB: parseLineup($("lineupB") ? $("lineupB").value : ""),
+ lineupA: assignedNames(league, "a"),
+ lineupB: assignedNames(league, "b"),
  status: "live", period: 1, elapsed: 0, running: true,
  startedAt: now(), scorers: [], createdAt: Date.now()
  });
+ league.nextMatch = null;
+ state.seenLiveAlerts[newId] = true;
  save(); renderLeague();
  notifyMatchStarted(league, a, b, true);
  }
 
  function addGoal(team){
+ if(!guardPresident()) return;
  var league = currentLeague();
  var match = liveMatch(league);
  if(!match) return;
@@ -1223,9 +1477,11 @@
  var teamName = team === "a" ? match.teamA : match.teamB;
  renderLeague();
  flashGoal("هدف! " + teamName + (scorer ? " — " + scorer : ""));
+ speakGoal(teamName);
  if(navigator.vibrate) navigator.vibrate(60);
  }
  function undoGoal(team){
+ if(!guardPresident()) return;
  var match = liveMatch(currentLeague());
  if(!match) return;
  if(team === "a"){ if(match.scoreA <= 0) return; match.scoreA--; }
@@ -1245,6 +1501,7 @@
  flashTimer = setTimeout(function(){ flash.classList.remove("show"); }, 2600);
  }
  function togglePause(){
+ if(!guardPresident()) return;
  var match = liveMatch(currentLeague());
  if(!match) return;
  if(match.running){
@@ -1256,6 +1513,7 @@
  save(); renderLeague();
  }
  function togglePeriod(){
+ if(!guardPresident()) return;
  var match = liveMatch(currentLeague());
  if(!match) return;
  match.period = match.period === 1 ? 2 : 1;
@@ -1263,6 +1521,7 @@
  toast(periodText(match) + " ");
  }
  function resetClock(){
+ if(!guardPresident()) return;
  var match = liveMatch(currentLeague());
  if(!match) return;
  if(!confirm("تصفّر ساعة المباراة؟")) return;
@@ -1271,6 +1530,7 @@
  save(); renderLeague();
  }
  function endMatch(){
+ if(!guardPresident()) return;
  var match = liveMatch(currentLeague());
  if(!match) return;
  if(!confirm("تنهي المباراة؟ النتيجة " + match.teamA + " " + match.scoreA + " - " + match.scoreB + " " + match.teamB)){
@@ -1284,6 +1544,7 @@
  switchTab("results");
  }
  function cancelMatch(){
+ if(!guardPresident()) return;
  var league = currentLeague();
  var match = liveMatch(league);
  if(!league || !match) return;
@@ -1324,11 +1585,12 @@
  '<div class="result-meta">' + esc(winner) + (when ? ' · ' + esc(when) : '') +
  (scorers ? '<br>' + scorers : '') + '</div>' +
  lineupsHtml(m) +
- '<div class="result-actions"><button class="btn ghost danger" type="button" data-delete-match="' + esc(m.id) + '">حذف النتيجة</button></div>' +
+ (isPresident(league) ? '<div class="result-actions"><button class="btn ghost danger" type="button" data-delete-match="' + esc(m.id) + '">حذف النتيجة</button></div>' : '') +
  '</div>';
  }).join("");
  box.querySelectorAll("[data-delete-match]").forEach(function(btn){
  btn.addEventListener("click", function(){
+ if(!guardPresident()) return;
  var league2 = currentLeague();
  if(!league2) return;
  if(confirm("تحذف ذي النتيجة؟ بيروح أثرها من الترتيب.")){
@@ -1340,6 +1602,7 @@
  });
  }
  function addManualResult(){
+ if(!guardPresident()) return;
  var league = currentLeague();
  if(!league) return;
  var a = $("manualA").value.trim(), b = $("manualB").value.trim();
@@ -1444,7 +1707,8 @@
  }
  function notifyMatchStarted(league, teamA, teamB, requestPermission){
  var title = "بدأ البث: مباراة " + teamA + " - " + teamB;
- var sub = "دوري " + league.name + " · افتح الكاميرا ويصير جوالك هو البث";
+ var sub = "دوري " + league.name + (isPresident(league) ? " · افتح الكاميرا ويصير جوالك هو البث" : " · افتح البث وشوف النتيجة مباشرة");
+ $("matchAlertBroadcastBtn").textContent = isPresident(league) ? "افتح البث والكاميرا" : "افتح البث";
  alertLeagueCode = league.code;
  showMatchAlert(title, sub);
  if(navigator.vibrate) navigator.vibrate([80, 60, 80]);
@@ -1475,7 +1739,7 @@
  /* ===== الكاميرا: جوالك يصير هو البث ===== */
  function updateCamButtons(){
  var on = !!camStream;
- $("bcCamBtn").hidden = on;
+ $("bcCamBtn").hidden = on || !isPresident(currentLeague());
  $("bcCamSwitchBtn").hidden = !on;
  $("bcCamStopBtn").hidden = !on;
  $("broadcast").classList.toggle("cam-on", on);
@@ -1492,6 +1756,7 @@
  updateCamButtons();
  }
  function startCamera(){
+ if(!isPresident(currentLeague())){ toast("الكاميرا للرئيس بس، أنت تشوف البث والنتيجة"); return Promise.resolve(false); }
  if(camStream) return Promise.resolve(true);
  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
  toast("متصفحك ما يدعم فتح الكاميرا من الموقع");
@@ -1528,6 +1793,7 @@
  });
  }
  function switchCamera(){
+ if(!guardPresident()) return;
  camFacing = camFacing === "environment" ? "user" : "environment";
  stopCamera();
  startCamera();
@@ -1548,8 +1814,12 @@
  $("bcLineups").hidden = !lineupA.length && !lineupB.length;
  $("bcLineupTitleA").textContent = "تشكيلة " + match.teamA;
  $("bcLineupTitleB").textContent = "تشكيلة " + match.teamB;
- $("bcLineupA").textContent = lineupA.length ? lineupA.join(" · ") : "ما انكتبت للحين";
- $("bcLineupB").textContent = lineupB.length ? lineupB.join(" · ") : "ما انكتبت للحين";
+ $("bcLineupA").textContent = lineupA.length ? lineupA.join(" · ") : "ما توزّع لاعبين للحين";
+ $("bcLineupB").textContent = lineupB.length ? lineupB.join(" · ") : "ما توزّع لاعبين للحين";
+ var president = isPresident(currentLeague());
+ $("bcGoalA").hidden = !president;
+ $("bcGoalB").hidden = !president;
+ updateCamButtons();
  }
  function openBroadcast(){
  if(!liveMatch(currentLeague())){ toast("ابدأ مباراة مباشرة أول "); return; }
@@ -1570,7 +1840,14 @@
 
  /* ===== الساعة ===== */
  setInterval(function(){
- var match = liveMatch(currentLeague());
+ var league = currentLeague();
+ if(league && league.nextMatch){
+ document.querySelectorAll(".scheduleCountdown").forEach(function(el){
+ el.textContent = scheduleCountdown(league.nextMatch.at);
+ });
+ checkScheduleDue(league);
+ }
+ var match = liveMatch(league);
  if(!match) return;
  var text = formatClock(elapsedSeconds(match));
  document.querySelectorAll(".clockText").forEach(function(el){ el.textContent = text; });
@@ -1585,6 +1862,14 @@
  $("createName").addEventListener("keydown", function(e){ if(e.key === "Enter") createLeague(); });
  $("joinCode").addEventListener("keydown", function(e){ if(e.key === "Enter") joinLeague(); });
  $("backBtn").addEventListener("click", goHome);
+ $("soundBtn").addEventListener("click", function(){
+ state.soundOn = !state.soundOn;
+ saveLocal(); updateSoundBtn();
+ if(state.soundOn && "speechSynthesis" in window){ try{ var u=new SpeechSynthesisUtterance("صوت الهدف شغال"); u.lang="ar-SA"; window.speechSynthesis.speak(u); }catch(e){} }
+ else if("speechSynthesis" in window) window.speechSynthesis.cancel();
+ toast(state.soundOn ? "صوت الهدف شغال" : "انكتم صوت الهدف");
+ });
+ updateSoundBtn();
  $("manualAddBtn").addEventListener("click", addManualResult);
  document.querySelectorAll(".tab").forEach(function(btn){
  btn.addEventListener("click", function(){ switchTab(btn.getAttribute("data-tab")); });
@@ -1612,7 +1897,7 @@
  hideMatchAlert();
  if(alertLeagueCode && alertLeagueCode !== currentCode) openLeague(alertLeagueCode);
  openBroadcast();
- startCamera();
+ if(isPresident(currentLeague())) startCamera();
  });
  window.addEventListener("pagehide", stopCamera);
  $("bcGoalA").addEventListener("click", function(){ addGoal("a"); });
